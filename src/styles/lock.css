@@ -1,0 +1,21 @@
+/* ---- Lock screen ----
+   One plain screen: the wallpaper under a flat dark scrim, the clock, the avatar and name, and "Press any key to start".
+   It is drawn on the laptop display in the 3D room, so it is kept simple on purpose: no blur or backdrop filters, no scaling,
+   no animation while it is shown and no timers that restyle it, because all of those flicker on a surface that is
+   tilted in 3D. The only transition is a short opacity fade when it is dismissed. Always dark, whatever the theme. */
+.lock{position:absolute;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#fff;
+  font-family:Cantarell,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b0d11;overflow:hidden;outline:none;
+  cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lock[hidden]{display:none}
+.lock.up{opacity:0;pointer-events:none;transition:opacity .2s linear}
+.lkbg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),var(--lkwall,none);background-position:center;background-size:cover}
+.lktray{position:absolute;top:0;right:0;display:flex;gap:14px;align-items:center;height:34px;padding:0 18px;color:rgba(255,255,255,.92)}
+.lktime,.lkdate,.lkavatar,.lkname,.lkhint{position:relative}
+.lktime{font-size:104px;font-weight:300;line-height:1;letter-spacing:-.02em}
+.lkdate{margin-top:8px;font-size:21px;font-weight:400}
+.lkavatar{display:grid;place-items:center;width:92px;height:92px;margin-top:44px;border-radius:50%;background:#2a303c;border:1px solid rgba(255,255,255,.16);font-size:34px;font-weight:600;letter-spacing:.02em}
+.lkavatar .avimg{border-radius:50%}
+.lkname{margin:14px 0 0;font-size:21px;font-weight:700}
+.lkhint{margin:30px 0 0;font-size:15px;color:rgba(255,255,255,.82)}
+.lkhint .lkroom{display:none}
+.desk:not(.live) .lkhint .lkroom{display:inline}.desk:not(.live) .lkhint .lklive{display:none}
