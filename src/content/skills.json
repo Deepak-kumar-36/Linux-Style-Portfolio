@@ -1,0 +1,17 @@
+{
+  "groups": [
+    { "title": "Programming Languages", "items": ["Python", "C", "C++", "Java", "JavaScript"] },
+    { "title": "Web Fundamentals", "items": ["HTML", "CSS"] },
+    { "title": "Computer Science Fundamentals", "items": ["Object-Oriented Programming (OOP)", "Data Structures & Algorithms (DSA)", "Problem Solving"] },
+    { "title": "Development Tools & Environment", "items": ["Git & GitHub", "Linux (Arch Linux)", "Visual Studio Code (VS Code)"] }
+  ],
+  "learning": {
+    "title": "Current Learning & Interests",
+    "items": ["Advanced Data Structures & Algorithms", "Web Development", "Artificial Intelligence & Machine Learning", "Generative AI and AI Agents", "Data Science"]
+  },
+  "exposure": {
+    "title": "Technical Exposure",
+    "note": "Technologies encountered through project work and collaborative development, but not claimed as independent proficiencies.",
+    "items": ["React.js", "Three.js", "FastAPI", "PostgreSQL", "Supabase", "Computer Vision"]
+  }
+}

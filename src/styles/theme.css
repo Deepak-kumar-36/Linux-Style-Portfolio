@@ -1,0 +1,12 @@
+/* ---- Light and dark themes ----
+   The desktop is drawn with a few variables. Dark is the default; the shell sets data-theme="light" or "dark" on .desk
+   (it follows the browser's colour scheme unless the visitor picked one with the toggle). --ov is the colour of the
+   thin overlays (hover, hairlines, tiles): white on dark, black on light. */
+.desk{--c0b0c10:#0b0c10;--c0b0d12:#0b0d12;--c0d0d0d:#0d0d0d;--c11111b:#11111b;--c121212:#121212;--c141414:#141414;--c14151b:#14151b;--c14161c:#14161c;--c151515:#151515;--c15171d:#15171d;--c171a22:#171a22;--c181818:#181818;--c181b23:#181b23;--c181b25:#181b25;--c1b1d27:#1b1d27;--c1b1e27:#1b1e27;--c1b1f28:#1b1f28;--c1b1f29:#1b1f29;--c1e1e1e:#1e1e1e;--c262b36:#262b36;--ov:255,255,255;--ok:#7ee787;--bad:#e58a8a;--ico-fg:#cfd6e3;color-scheme:dark}
+.desk[data-theme="light"]{--c0b0c10:#dedfe2;--c0b0d12:#dee0e3;--c0d0d0d:#e0e0e0;--c11111b:#e2e2e9;--c121212:#e3e3e3;--c141414:#e4e4e4;--c14151b:#e4e5e9;--c14161c:#e4e6ea;--c151515:#e5e5e5;--c15171d:#e5e6eb;--c171a22:#e6e9ee;--c181818:#e7e7e7;--c181b23:#e7e9ef;--c181b25:#e7e9f0;--c1b1d27:#e9ebf2;--c1b1e27:#e9ebf2;--c1b1f28:#e9ecf2;--c1b1f29:#e9ecf3;--c1e1e1e:#ebebeb;--c262b36:#f1f4fc;--ov:0,0,0;--bg:#e9ebef;--surface:#ffffff;--line:#cfd3da;--fg:#1c1e23;--dim:#5b616c;--ok:#1a7f37;--bad:#c62828;--ico-fg:#3a404c;--hair:rgba(0,0,0,.1);color-scheme:light}
+.desk[data-theme="light"] .ico{background:#fff;border-color:rgba(0,0,0,.14)}
+.desk[data-theme="light"] .dicon{text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.desk[data-theme="light"] .pdfobj{background:#fff}
+.desk[data-theme="light"] kbd{box-shadow:none}
+/* the constellation headings use bright star colours chosen for a dark sky; darken them on a light surface so they stay readable */
+.desk[data-theme="light"] .const .chead b{color:color-mix(in srgb,var(--sc) 62%,#000)}
