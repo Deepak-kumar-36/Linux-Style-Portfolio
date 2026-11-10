@@ -1,0 +1,56 @@
+[
+  {
+    "id": "verta",
+    "name": "VERTA",
+    "tagline": "2D to Interactive 3D Property Mapping",
+    "problem": "Traditional 2D property maps make it difficult to visualize buildings and identify individual units.",
+    "solution": "Converts uploaded 2D floor plans into interactive 3D building models with unique IDs for rooms and units.",
+    "stack": ["React", "Three.js", "Python", "FastAPI", "OpenCV", "SQLite"],
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/Deepak-kumar-36/Verta" },
+      { "label": "Backend", "url": "https://verta-backend-ccfb.onrender.com" }
+    ]
+  },
+  {
+    "id": "trinetra",
+    "name": "TriNetra",
+    "tagline": "Emergency Response & Coordination System",
+    "problem": "Emergency response suffers from fragmented reporting, delayed coordination, and inefficient resource allocation.",
+    "solution": "An intelligent emergency-response platform that processes reports and matches responders based on location, availability, capabilities, and urgency.",
+    "stack": ["React", "TypeScript", "React Native", "Expo", "Supabase", "PostgreSQL", "Leaflet", "OpenStreetMap", "Vosk"],
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/Deepak-kumar-36/Trinetra" }
+    ]
+  },
+  {
+    "id": "kisan-sahayak",
+    "name": "Kisan Sahayak",
+    "tagline": "AI-Powered Agricultural Voice Assistant",
+    "status": "in-development",
+    "problem": "Farmers face difficulties with procurement bookings, long queues, payment tracking, and digital accessibility.",
+    "solution": "A Hindi-first AI voice assistant that helps farmers book procurement slots, track queues and payments, and receive updates through natural conversations.",
+    "stack": ["Python", "FastAPI", "PostgreSQL", "Supabase", "LLMs", "Hindi Speech-to-Text", "Text-to-Speech", "RAG"],
+    "links": []
+  },
+  {
+    "id": "railmind",
+    "name": "RAILMIND",
+    "tagline": "Railway Intelligence Platform",
+    "problem": "Railway operations and passenger information can be fragmented, making access to relevant information difficult.",
+    "solution": "A web-based railway intelligence project designed to bring railway-related information and functionality into one platform.",
+    "stack": ["Web technologies", "JavaScript", "React"],
+    "links": [
+      { "label": "Live demo", "url": "https://rail--mind.vercel.app" }
+    ]
+  },
+  {
+    "id": "zommy",
+    "name": "Zommy",
+    "tagline": "Cooperative Zombie Survival Game",
+    "status": "in-development",
+    "problem": "Many survival games lack accessible local cooperative gameplay experiences.",
+    "solution": "A 2D cooperative zombie-survival game featuring players working together to survive a zombie-infested environment.",
+    "stack": ["Godot Engine 4.4", "GDScript"],
+    "links": []
+  }
+]

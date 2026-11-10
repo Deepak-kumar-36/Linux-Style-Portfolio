@@ -1,0 +1,35 @@
+{
+  "name": "Deepak Kumar",
+  "role": "Computer Science undergraduate at CGC University",
+  "bio": "I'm a Computer Science undergraduate at CGC University with a strong interest in software development, Artificial Intelligence, and Machine Learning. I enjoy building practical projects, exploring emerging technologies, and solving real-world problems through code. Actively involved in hackathons, technical communities, and initiatives like Google Student Ambassador, I believe in continuous learning, collaboration, and turning ideas into meaningful solutions.",
+  "photo": "profile.jpg",
+  "interests": ["Software development", "Artificial Intelligence", "Machine Learning"],
+  "contact": {
+    "email": "deepakkumarsaha37@gmail.com",
+    "linkedin": "https://linkedin.com/in/deepak---kumar",
+    "github": "https://github.com/Deepak-kumar-36",
+    "githubUser": "Deepak-kumar-36",
+    "instagram": "https://www.instagram.com/deepak__36___",
+    "instagramUser": "deepak__36___"
+  },
+  "education": [
+    {
+      "degree": "B.Tech, Computer Science and Engineering",
+      "school": "CGC University, Mohali, Punjab",
+      "period": "September 2025 – May 2029 (Expected)",
+      "details": ["Current CGPA: 8.81"]
+    },
+    {
+      "degree": "Class XII, Science (PCM + Information Technology)",
+      "school": "Hari Shankar Singh High School, Sahibganj, Jharkhand",
+      "period": "",
+      "details": ["Board: JAC", "Percentage: 82.6%"]
+    },
+    {
+      "degree": "Class X",
+      "school": "Holy Family School, Sahibganj, Jharkhand",
+      "period": "",
+      "details": ["Board: ICSE", "Percentage: 91.4%"]
+    }
+  ]
+}
