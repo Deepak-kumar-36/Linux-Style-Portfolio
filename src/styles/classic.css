@@ -1,0 +1,138 @@
+/* Classic desktop (v1.0): icons, top bar, app menu, windows with title bars.
+   Everything here is scoped to .desk.classic so the tiling desktop keeps its flat look. */
+
+.desk{--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--glass:rgb(18,20,27);--glass-line:rgba(var(--ov),.09);--tb:34px;--dockh:78px}
+
+/* hidden unless classic */
+.topbar,.dock,.dicons,.appgrid,.ctxmenu,.titlebar,.rz{display:none}
+.modebtn{display:inline-block}
+.desk.classic .modebtn{display:none}
+
+.desk.classic{font-family:var(--sans);font-size:13.5px}
+.desk.classic .term,.desk.classic .term input{font-family:var(--mono)}
+.desk.classic .panel,.desk.classic .launcher{display:none}
+.desk.classic .cfgerr{top:var(--tb)}
+
+/* the window layer covers the screen: let clicks fall through to the icons and wallpaper, but not through windows */
+.desk.classic .wins{pointer-events:none}
+.desk.classic .win{pointer-events:auto}
+.desk.classic .win.hidden{pointer-events:none}
+.wall,.dicons{z-index:0}
+
+/* ---- wallpaper greeting ---- */
+
+/* ---- desktop icons ---- */
+.desk.classic .dicons{display:grid;position:absolute;z-index:0;left:6px;top:calc(var(--tb) + 6px);right:6px;bottom:6px;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,96px);grid-auto-columns:92px;align-content:start;justify-content:start;gap:2px;pointer-events:none}
+.dicon{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:90px;height:94px;padding:7px 2px 4px;font:inherit;color:#fff;background:none;border:1px solid transparent;border-radius:10px;cursor:default;-webkit-tap-highlight-color:transparent}
+.dicon:hover{background:rgba(var(--ov),.1)}
+.dicon.sel{background:color-mix(in srgb,var(--accent) 30%,transparent);border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.dicon:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dlabel{font-size:11.5px;line-height:1.2;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.5);overflow-wrap:break-word;max-width:100%}
+.ico{display:inline-grid;flex:none;place-items:center;width:var(--s,48px);height:var(--s,48px);border-radius:calc(var(--s,48px)*.27);background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(var(--ov),.38),inset 0 -1px 0 rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.35)}
+.ico svg{width:58%;height:58%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
+
+/* ---- windows ---- */
+.desk.classic .frame{border-radius:12px;border:1px solid var(--glass-line);background:var(--c14161c);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.desk.classic .frame.focus{border-color:color-mix(in srgb,var(--accent) 45%,rgba(var(--ov),.12));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 6px 20px rgba(0,0,0,.45)}
+.desk.classic .frame.fs{border-radius:0;box-shadow:none;border-color:transparent}
+.desk.classic .titlebar{display:flex;position:absolute;left:0;right:0;top:0;height:36px;align-items:center;gap:9px;padding-left:11px;background:linear-gradient(180deg,rgba(var(--ov),.055),rgba(var(--ov),.015)),var(--c181b23);border-bottom:1px solid rgba(var(--ov),.06);user-select:none;-webkit-user-select:none;touch-action:none;cursor:default;z-index:3}
+.desk.classic .frame:not(.focus) .titlebar{background:var(--c15171d)}
+.tico{display:inline-flex}.tico .ico{box-shadow:none}
+.ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--fg)}
+.desk.classic .frame:not(.focus) .ttl{color:var(--dim)}
+.wctl{display:flex;height:100%}
+.wc{display:grid;place-items:center;width:46px;height:100%;padding:0;font:inherit;color:var(--dim);background:none;border:0;border-radius:0;cursor:default}
+.wc svg{width:20px;height:20px}
+.wc:hover{background:rgba(var(--ov),.09);color:var(--fg)}.wc.wclose:hover{background:#e5484d;color:#fff}
+.wc:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.desk.classic .wbody{top:36px}
+.desk.classic .frame.fs .wbody{top:36px}
+.desk.classic .win.dragging .frame{transition:none;box-shadow:none}
+.desk.classic .rz{display:block;position:absolute;z-index:6;touch-action:none}
+.desk.classic .win.max .rz{display:none}
+.rz-n{top:-4px;left:12px;right:12px;height:8px;cursor:ns-resize}.rz-s{bottom:-4px;left:12px;right:12px;height:8px;cursor:ns-resize}
+.rz-e{right:-4px;top:12px;bottom:12px;width:8px;cursor:ew-resize}.rz-w{left:-4px;top:12px;bottom:12px;width:8px;cursor:ew-resize}
+.rz-ne{top:-4px;right:-4px;width:14px;height:14px;cursor:nesw-resize}.rz-sw{bottom:-4px;left:-4px;width:14px;height:14px;cursor:nesw-resize}
+.rz-nw{top:-4px;left:-4px;width:14px;height:14px;cursor:nwse-resize}.rz-se{bottom:-4px;right:-4px;width:14px;height:14px;cursor:nwse-resize}
+
+/* ---- top bar (GNOME-style): Activities, open windows, centred clock, system tray ---- */
+.desk.classic .topbar{display:flex;align-items:center;gap:6px;position:absolute;left:0;right:0;top:0;height:var(--tb);padding:0 6px;z-index:2000;background:var(--c0b0c10);border-bottom:1px solid var(--glass-line)}
+.actbtn{height:26px;padding:0 13px;font:inherit;font-size:12.5px;font-weight:600;color:var(--fg);background:none;border:0;border-radius:13px;cursor:pointer;flex:none}
+.actbtn:hover,.actbtn.on{background:rgba(var(--ov),.14)}
+.actbtn:focus-visible,.task:focus-visible,.desk.classic .qsbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tasks{display:flex;align-items:center;gap:2px;flex:0 1 auto;min-width:0;max-width:calc(50% - 200px);overflow:hidden}
+.task{position:relative;display:flex;align-items:center;gap:7px;height:26px;min-width:0;max-width:150px;padding:0 10px 0 6px;font:inherit;font-size:12px;color:var(--fg);background:none;border:0;border-radius:13px;cursor:pointer}
+.task .ico{--s:18px}
+.task span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task:hover{background:rgba(var(--ov),.1)}
+.task.on{background:rgba(var(--ov),.14)}
+.task.min{opacity:.6}
+.desk.classic .pright{margin-left:auto;flex:none;gap:2px}
+.desk.classic .pright .pbtn{height:26px;padding:0 10px;border:0;border-radius:13px;background:none;color:var(--fg)}
+.desk.classic .pright .pbtn:hover{background:rgba(var(--ov),.12)}
+.desk.classic .pmusic{max-width:170px}.desk.classic .pmusic.on{background:rgba(var(--ov),.08)}
+.desk.classic .ltag{display:none}
+.desk.classic .clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:row;align-items:baseline;gap:9px;line-height:1;color:var(--fg);white-space:nowrap;pointer-events:none}
+.desk.classic .clock small{order:-1;font-size:12.5px;color:var(--fg)}.desk.classic .clock b{font-weight:600;font-size:12.5px}
+.desk:not(.classic) .clock small{display:none}
+.qsicons{display:none}.qsi{display:inline-grid;place-items:center}.qsi svg{display:block;width:16px;height:16px}.qsi svg.off{opacity:.35}
+.desk.classic .qslabel{display:none}.desk.classic .qsicons{display:inline-flex;align-items:center;gap:9px}
+.desk.classic .qsbtn{padding:0 12px}
+
+/* ---- dock (bottom, centred, floating): pinned apps, running apps (a dot under each), Show Applications at the end ---- */
+.desk.classic:not(.compact) .dock{display:flex;flex-direction:row;align-items:center;position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:calc(100% - 16px);z-index:1900;padding:8px 10px;gap:4px;background:var(--c1b1d27);border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.dlist{min-width:0;display:flex;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.dlist::-webkit-scrollbar{display:none}
+.ditem,.dgrid{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;color:var(--fg);background:none;border:0;border-radius:12px;cursor:pointer}
+.dgrid{margin-left:2px}
+.dgrid svg{width:24px;height:24px}
+.ditem:hover,.dgrid:hover{background:rgba(var(--ov),.1)}
+.ditem.on,.dgrid.on{background:rgba(var(--ov),.14)}
+.ditem:focus-visible,.dgrid:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ditem.open::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--dim)}
+.ditem.open.on::after{background:var(--fg)}
+.dtip{position:absolute;bottom:calc(100% + 10px);transform:translateX(-50%);padding:5px 10px;font-size:12px;white-space:nowrap;color:var(--fg);background:var(--c1b1e27);border:1px solid var(--glass-line);border-radius:6px;pointer-events:none;z-index:3}
+.dtip[hidden]{display:none}
+/* the dock replaces the desktop icons and the top-bar window buttons (the latter stay on compact screens, where there is no dock) */
+.desk.classic .dicons{display:none}
+.desk.classic:not(.compact) .tasks{display:none}
+
+/* popups hang below the top bar */
+.desk.classic .qs{top:calc(var(--tb) + 6px);bottom:auto;right:8px;border-radius:12px;background:var(--glass);border-color:var(--glass-line)}
+.desk.classic .nhist{top:var(--tb);bottom:0}
+.desk.classic .toasts{top:calc(var(--tb) + 10px);bottom:auto}
+
+/* ---- Show Applications: full-width grid above the dock ---- */
+.desk.classic .appgrid{display:flex}
+.desk.classic .appgrid[hidden],.desk.classic .ctxmenu[hidden]{display:none}
+.appgrid{position:absolute;left:0;right:0;top:var(--tb);bottom:var(--dockh);z-index:2950;flex-direction:column;background:rgb(11,12,16);animation:startin .14s var(--ease)}
+@keyframes startin{from{opacity:0}}
+.atop{display:flex;justify-content:center;padding:28px 16px 12px}
+.appgrid>.atop>input{width:min(420px,100%);padding:10px 16px;font:inherit;font-size:14px;color:var(--fg);background:rgba(var(--ov),.06);border:1px solid var(--glass-line);border-radius:99px;outline:none;text-align:center}
+.appgrid>.atop>input:focus{border-color:var(--accent);text-align:left}
+.abody{flex:1;min-height:0;overflow:auto;padding:12px max(16px,6%) 16px}
+.appgrid-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px 6px;justify-items:center;max-width:960px;margin:0 auto}
+.atile{display:flex;flex-direction:column;align-items:center;gap:8px;width:116px;padding:12px 6px 10px;font:inherit;font-size:12.5px;color:var(--fg);background:none;border:1px solid transparent;border-radius:12px;cursor:pointer;text-align:center}
+.atile.sel,.atile:hover{background:rgba(var(--ov),.07);border-color:var(--glass-line)}
+.snone{text-align:center;margin:40px 0}
+.afoot{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--glass-line);font-size:12px}
+.afoot .sp{flex:1}
+.appgrid button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* ---- right-click menu ---- */
+.ctxmenu{position:absolute;z-index:3100;width:210px;flex-direction:column;padding:6px;background:rgb(18,20,27);border:1px solid var(--glass-line);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.desk.classic .ctxmenu{display:flex}
+.ctxitem{text-align:left;font:inherit;color:var(--fg);background:none;border:0;border-radius:7px;padding:6px 10px;height:32px;cursor:pointer}
+.ctxitem:hover,.ctxitem:focus-visible{background:rgba(var(--ov),.1);outline:none}
+
+/* ---- phones: icons in a grid, windows full-screen, compact top bar ---- */
+.desk.compact .desk.compact .dicons{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));grid-auto-columns:auto;justify-items:center;overflow:auto;pointer-events:auto;padding-top:6px}
+.desk.compact .wmax,.desk.compact .rz{display:none}
+.desk.compact .task span:last-child{display:none}.desk.compact .task{padding:0 6px}
+.desk.compact .tasks{max-width:none}
+.desk.compact .clock{position:static;transform:none;margin-left:auto}.desk.compact .clock small{display:none}.desk.compact .pright{margin-left:0}
+.desk.compact .pmusic,.desk.compact .modebtn{display:none}
+.desk.compact{--dockh:0px}
+.desk.compact .appgrid-in{grid-template-columns:repeat(3,1fr)}
+.desk.compact .qs{width:calc(100% - 16px)}
+@media (prefers-reduced-motion: reduce){.appgrid{animation:none}}

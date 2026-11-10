@@ -1,0 +1,239 @@
+/* TTY: the desktop's identity, loaded last.
+   Hard edges, hairlines, one acid accent, JetBrains Mono everywhere, offset block shadows instead of blur, corner brackets
+   instead of a glow on the focused window, a tmux-style status bar, `~/path` window titles and `## headings`.
+   Every rule starts with .desk.desk so it beats the base styles at equal specificity without !important. */
+
+.desk.desk{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,Ubuntu,sans-serif;--r:6px;--dur:190ms;--line:rgba(var(--ov),.13);--shade:rgba(0,0,0,.55);font-family:var(--mono);font-size:13px;letter-spacing:0}
+.desk.desk:not([data-theme="light"]){--c0b0c10:#090c0b;--c0b0d12:#0a0d0c;--c0d0d0d:#090c0a;--c11111b:#0f1412;--c121212:#0c100e;--c141414:#0e1210;--c14151b:#101513;--c14161c:#111613;--c151515:#0e1311;--c15171d:#111714;--c171a22:#141a17;--c181818:#111613;--c181b23:#141b18;--c181b25:#151c18;--c1b1d27:#171e1a;--c1b1e27:#171e1a;--c1b1f28:#171f1b;--c1b1f29:#171f1b;--c1e1e1e:#151b18;--c262b36:#202a25;--fg:#e7eee9;--dim:#7e8b84;--glass:rgb(9,12,11);--glass-line:rgba(var(--ov),.13)}
+.desk.desk ::selection{background:var(--accent);color:#06080a}
+.desk.desk *{scrollbar-width:thin;scrollbar-color:rgba(var(--ov),.22) transparent}
+
+/* ---- windows: flat, hairline, soft shadow; the accent marks only the focused one ---- */
+.desk.desk .frame{border-radius:6px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.desk.desk .frame.focus{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 22px 60px rgba(0,0,0,.55)}
+.desk.desk .frame.fs{border-radius:0;box-shadow:none;border-color:transparent}
+.desk.desk .titlebar,.desk.desk .frame.focus .titlebar,.desk.desk .frame:not(.focus) .titlebar{height:32px;padding-left:10px;background:var(--c0b0c10);border-bottom:1px solid var(--line)}
+.desk.desk .wbody,.desk.desk .frame.fs .wbody{top:32px}
+.desk.desk .tico{display:none}
+.desk.desk .ttl{font-size:12px;font-weight:600;text-align:center;margin-left:92px}
+.desk.desk .frame:not(.focus) .ttl{color:var(--dim)}
+.desk.desk .wc{width:30px;color:var(--dim);font-size:15px;line-height:1}
+.desk.desk .wc svg{display:none}
+.desk.desk .wmin::before{content:"–"}.desk.desk .wmax::before{content:"□";font-size:13px}.desk.desk .wclose::before{content:"×";font-size:17px}
+.desk.desk .wc:hover{background:rgba(var(--ov),.1);color:var(--fg)}.desk.desk .wc.wclose:hover{background:var(--accent);color:#06080a}
+
+/* ---- status bar (top): accent block, window list as 1:name 2:name, quiet tray ---- */
+.desk.desk .topbar,.desk.desk .panel{height:var(--tb,30px);padding:0;gap:0;font-size:12px;background:var(--c0b0c10);border-bottom:1px solid var(--line)}
+.desk.desk .actbtn{height:100%;padding:0 22px 0 12px;margin-right:4px;font-weight:700;color:#06080a;background:var(--accent);border-radius:0;text-transform:lowercase;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.desk.desk .actbtn::before{content:"❯ "}
+.desk.desk .actbtn:hover,.desk.desk .actbtn.on{background:color-mix(in srgb,var(--accent) 80%,#fff)}
+.desk.desk .tasks{counter-reset:t;gap:0}
+.desk.desk .task{counter-increment:t;height:100%;padding:0 12px 0 8px;border-radius:0;color:var(--dim);gap:6px}
+.desk.desk .task::before{content:counter(t) ":";opacity:.5}
+.desk.desk .task:hover{background:rgba(var(--ov),.07);color:var(--fg)}
+.desk.desk .task.on{background:var(--fg);color:#06080a}
+.desk.desk .pright{gap:0;height:100%}
+.desk.desk .pright .pbtn{height:100%;padding:0 11px;border:0;border-left:1px solid var(--line);border-radius:0;color:var(--dim)}
+.desk.desk .pright .pbtn:hover{background:rgba(var(--ov),.07);color:var(--fg)}
+.desk.desk .clock,.desk.desk .clock b{color:var(--fg)}.desk.desk .clock small{color:var(--dim)}
+.desk.desk .wsb{height:100%;min-width:30px;border:0;border-radius:0;color:var(--dim);font-weight:600}
+.desk.desk .wsb.active{background:var(--accent);color:#06080a}.desk.desk .wsb.active::after{background:#06080a}
+.desk.desk .ptitle{color:var(--dim)}
+
+/* ---- dock: a slim rail on the left ---- */
+.desk.desk:not(.compact) .dock{flex-direction:column;top:var(--tb);bottom:0;left:0;right:auto;margin:0;width:60px;height:auto;max-width:none;padding:8px 0;gap:4px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;background:rgba(9,12,11,.9)}
+.desk.desk:not(.compact) .dlist{flex-direction:column;overflow:visible}
+.desk.desk:not(.compact) .dgrid{margin-top:auto}
+.desk.desk .ditem,.desk.desk .dgrid{width:46px;height:46px;border-radius:8px}
+.desk.desk .ditem:hover,.desk.desk .dgrid:hover{background:rgba(var(--ov),.08)}
+.desk.desk .ditem.on{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.desk.desk:not(.compact) .ditem.open::after{left:-6px;top:50%;bottom:auto;width:3px;height:16px;margin:-8px 0 0;border-radius:0 3px 3px 0;background:var(--accent)}
+.desk.desk:not(.compact) .dtip{left:calc(100% + 8px);bottom:auto;transform:translateY(-50%)}
+.desk.desk .dtip{font-size:11.5px;background:var(--c0b0c10);border-radius:5px}
+/* app icons: dark tile, glyph in the accent, the app's own colour as a bar underneath */
+.desk.desk .ico{border-radius:3px;background:#0b0f0e;box-shadow:inset 0 0 0 1px rgba(var(--ov),.17),inset 0 -2px 0 var(--c1,var(--accent))}
+.desk.desk .ico svg{stroke:var(--accent);filter:none}.desk.desk .ico svg [fill="#fff"]{fill:var(--accent)}
+
+/* ---- the bars slide away while a window fills the screen; touch the top or bottom edge to peek ---- */
+.desk.desk .topbar,.desk.desk .panel,.desk.desk:not(.compact) .dock{transition:transform .22s var(--ease)}
+.desk.desk.bare .topbar,.desk.desk.bare .panel{transform:translateY(-102%)}
+.desk.desk.bare:not(.compact) .dock{transform:translateX(-102%)}
+.desk.desk.bare.peek .topbar,.desk.desk.bare.peek .panel,.desk.desk.bare.peek:not(.compact) .dock{transform:none}
+.desk.desk.bare .hint{display:none}
+
+/* ---- menus, grid, popups ---- */
+.desk.desk .appgrid{background:rgba(6,8,8,.97)}
+.desk.desk .appgrid>.atop>input{border-radius:0;text-align:left;font-family:var(--mono);background:transparent;border-color:var(--line);border-left:3px solid var(--accent)}
+.desk.desk .atile{border-radius:0;text-transform:lowercase;font-size:12px}.desk.desk .atile.sel,.desk.desk .atile:hover{border-color:var(--accent);background:rgba(var(--ov),.04)}
+.desk.desk .ctxmenu,.desk.desk .qs{border-radius:0;background:var(--glass);box-shadow:6px 6px 0 var(--shade)}
+.desk.desk .ctxitem{border-radius:0;text-transform:lowercase}.desk.desk .ctxitem:hover,.desk.desk .ctxitem:focus-visible{background:var(--accent);color:#06080a}
+
+/* ---- inside the apps: markdown-style headings ---- */
+.desk.desk .app-pad h2,.desk.desk .app-pad h3{font-family:var(--mono);text-transform:lowercase;font-weight:700}
+.desk.desk .app-pad h2::before{content:"## ";color:var(--accent)}.desk.desk .app-pad h3::before{content:"### ";color:var(--accent)}
+@media (prefers-reduced-motion: reduce){.desk.desk .win::after,.desk.desk .topbar,.desk.desk .panel,.desk.desk .dock{transition:none}}
+
+/* ---- lock screen: login prompt ---- */
+.desk.desk .lock{font-family:var(--mono)}
+.desk.desk .lktime{font-size:96px;font-weight:700;letter-spacing:-.05em}
+.desk.desk .lkdate{font-size:15px;font-weight:400;text-transform:lowercase;letter-spacing:.04em;color:var(--accent)}
+.desk.desk .lkavatar{border-radius:0;background:#0b0f0e;border:1px solid var(--accent);color:var(--accent);box-shadow:6px 6px 0 rgba(0,0,0,.6)}.desk.desk .lkavatar .avimg{border-radius:0}
+.desk.desk .lkname{margin-top:18px;font-size:16px;text-transform:lowercase}.desk.desk .lkname::before{content:"login: ";color:var(--dim);font-weight:400}
+.desk.desk .lkhint{font-size:13px;color:var(--dim)}.desk.desk .lkhint::before{content:"> ";color:var(--accent)}
+
+/* ---- desktop icons: one quiet column on the right ---- */
+.desk.desk.classic:not(.compact) .dicons{display:grid;position:absolute;left:auto;right:14px;top:calc(var(--tb) + 14px);bottom:14px;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:88px;grid-auto-rows:90px;gap:4px;align-content:start;pointer-events:none}
+.desk.desk .dicon{width:88px;height:88px;border-radius:8px;font-size:11.5px;font-family:var(--mono)}
+
+/* ---- the About window: sidebar + content ---- */
+.desk.desk .me{position:absolute;inset:0;display:flex;font-family:var(--sans)}
+.desk.desk .me-nav{flex:none;width:176px;display:flex;flex-direction:column;gap:2px;padding:10px 8px;background:var(--c0b0c10);border-right:1px solid var(--line);overflow:auto}
+.desk.desk .me-nav button{font:600 12.5px var(--mono);text-align:left;padding:9px 12px;border:0;border-radius:5px;background:none;color:var(--dim);cursor:pointer;text-transform:lowercase}
+.desk.desk .me-nav button:hover{background:rgba(var(--ov),.07);color:var(--fg)}
+.desk.desk .me-nav button.on{background:var(--accent);color:#06080a}
+.desk.desk .me-pane{flex:1;min-width:0;position:relative}
+.desk.desk .me-view{position:absolute;inset:0;overflow:auto;container-type:inline-size}
+.desk.compact .me{flex-direction:column}.desk.compact .me-nav{width:auto;flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}.desk.compact .me-nav button{white-space:nowrap}
+
+/* ---- rofi-style search (both desktops) ---- */
+.desk.desk.classic .launcher:not([hidden]),.desk.desk .launcher:not([hidden]){display:flex;padding-top:11vh;background:rgba(3,5,4,.6)}
+.desk.desk .lbox{width:min(560px,calc(100% - 32px));max-height:72%;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#0b0f0e;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.desk.desk .lhead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.desk.desk .lprompt{font-weight:700;color:var(--accent)}.desk.desk .lprompt::after{content:" ❯"}
+.desk.desk .lhead input{flex:1;min-width:0;font:14px var(--mono);color:var(--fg);background:none;border:0;outline:0;padding:0;margin:0}
+.desk.desk .lcount,.desk.desk .lfoot{font-size:11px;color:var(--dim)}.desk.desk .lfoot{padding:8px 14px;border-top:1px solid var(--line);white-space:pre}
+.desk.desk .lbox ul{flex:1;min-height:0;overflow:auto;margin:0;padding:6px;list-style:none;max-height:340px}
+.desk.desk .lbox li{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:5px;cursor:pointer;color:var(--fg)}
+.desk.desk .lbox li span:not(.ico){flex:1;font-size:13px}.desk.desk .lbox li small{font-size:11px;color:var(--dim)}
+.desk.desk .lbox li.sel{background:var(--accent);color:#06080a}.desk.desk .lbox li.sel small{color:#1d2a12}
+
+/* notifications pop up bottom right, clear of the desktop icons */
+.desk.desk.classic:not(.compact) .toasts{top:auto;bottom:16px;right:118px}
+
+/* Brand and technology logos */
+.brand{display:inline-grid;place-items:center;flex:none;width:18px;height:18px}
+.brand img{width:100%;height:100%;object-fit:contain}
+.brand .on-light,.desk[data-theme="light"] .brand .on-dark{display:none}
+.desk[data-theme="light"] .brand .on-light{display:block}
+.desk.desk .ico .brand{width:60%;height:60%}
+.cicon .brand{width:24px;height:24px}
+.tech{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;background:#f2f4f3;border-radius:3px}
+.tech img{width:14px;height:14px;object-fit:contain}
+.pchip .tech{margin-right:6px;vertical-align:middle;width:16px;height:16px}.pchip .tech img{width:12px;height:12px}
+
+/* Spotify client */
+.sp{display:flex;height:100%;background:#121212;color:#fff}
+.sp-side{display:flex;flex-direction:column;gap:4px;width:180px;flex:none;padding:12px 8px;background:#000}
+.sp-head{padding:0 8px 8px;font-size:13px}
+.desk .sp-item{text-align:left;background:none;border:0;color:#b3b3b3;padding:8px;border-radius:4px;cursor:pointer}
+.desk .sp-item.on,.desk .sp-item:hover{background:#282828;color:#fff}
+.sp-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:8px;padding:12px}
+.sp-frame{background:#181818;color-scheme:normal;flex:1;min-height:0;width:100%;border:0;border-radius:12px}
+.sp-note{margin:0;font-size:11.5px;color:#b3b3b3}
+.sp-open{align-self:flex-start;background:#1ed760;color:#000;padding:6px 14px;border-radius:999px;font-weight:700;font-size:12px;text-decoration:none}
+@media (max-width:700px){.sp-side{display:none}}
+
+/* ---- plain icons: no tiles on the desktop or the side bar, small like a system desktop ---- */
+.desk.desk .dicon .ico,.desk.desk .ditem .ico{background:none;border:0;box-shadow:none;border-radius:0}
+.desk.desk .dicon .ico{--s:32px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.desk.desk .ditem .ico{--s:28px}
+.desk.desk .dicon .ico svg,.desk.desk .ditem .ico svg{width:88%;height:88%}
+.desk.desk .dicon .ico svg{stroke:#fff}.desk.desk .dicon .ico svg [fill="#fff"]{fill:#fff}
+.desk.desk .ditem .ico svg{stroke:var(--fg)}.desk.desk .ditem .ico svg [fill="#fff"]{fill:var(--fg)}
+.desk.desk.classic:not(.compact) .dicons{right:8px;top:calc(var(--tb) + 8px);grid-template-columns:76px;grid-auto-rows:72px;gap:2px}
+.desk.desk .dicon{width:76px;height:72px;gap:5px;padding:6px 2px 2px;border-radius:4px;font-family:var(--sans);font-size:12px}
+.desk.desk:not(.compact) .dock{width:48px;background:rgba(9,12,11,.45)}
+.desk.desk[data-theme="light"]:not(.compact) .dock{background:rgba(255,255,255,.55)}
+.desk.desk .ditem,.desk.desk .dgrid{width:40px;height:40px;border-radius:6px}
+.desk.desk:not(.compact) .ditem.open::after{left:-4px}
+
+/* ---- colour app icons: drawn as supplied, with no tile, filter or tint ---- */
+.desk.desk .ico.art,.desk.desk .dicon .ico.art,.desk.desk .ditem .ico.art,.desk.desk .dicon:hover .ico.art{background:none;border:0;border-radius:0;box-shadow:none;filter:none}
+.ico.art img{display:block;width:100%;height:100%;object-fit:contain}
+.desk.desk .dicon .ico{--s:40px}
+.desk.desk .ditem .ico{--s:32px}
+.desk.desk .atile .ico{--s:48px}
+
+/* ---- system menu: one button in the top bar, one clean panel ---- */
+.desk.desk .pright .pbtn{border-left:0}
+.desk.desk .qsbtn .qsicons{gap:11px}
+.desk.desk.classic .qs{width:300px;background:var(--c151515);color:var(--fg);max-height:calc(100% - var(--tb) - 14px);overflow:auto;padding:14px;gap:14px;border-radius:14px;border:1px solid var(--glass-line);box-shadow:0 16px 40px rgba(0,0,0,.35);font-family:var(--sans);font-size:12.5px}
+.desk.desk.classic .qs[hidden]{display:none}
+.desk.desk.compact .qs{width:calc(100% - 16px)}
+.qs button{font:inherit;color:var(--fg);cursor:pointer;border:0}
+.qs .qicon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(var(--ov),.07)}
+.qs .qicon:hover,.qs .qtile:hover{background:rgba(var(--ov),.13)}
+.qicon svg,.qtile svg{width:16px;height:16px;flex:none}
+.qtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qs .qtile{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;background:rgba(var(--ov),.07);text-align:left}
+.qtext{display:flex;flex-direction:column}
+.qs .qtile.on,.qs .qtile.on:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.qsec{display:flex;flex-direction:column;gap:8px}
+.qsec input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
+.qs .qseg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border-radius:10px;background:rgba(var(--ov),.07)}
+.qs .qseg .qtog{height:26px;border:0;border-radius:8px;color:var(--dim)}
+.qs .qseg .qtog.on{color:var(--fg);background:var(--c151515);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.qsws{display:flex;flex-wrap:wrap;gap:8px}
+.qs .qsw{width:22px;height:22px;border:0}.qs .qsw.on{box-shadow:0 0 0 2px var(--c151515),0 0 0 4px var(--fg)}
+.qs .qlink{align-self:flex-start;padding:0;background:none;color:var(--dim);font-size:11.5px}.qs .qlink:hover{color:var(--fg)}
+/* desktop shortcuts sit on the wallpaper: keep the light GitHub logo in both themes, like their white labels */
+.desk[data-theme="light"] .dicon .brand .on-dark{display:block}.desk[data-theme="light"] .dicon .brand .on-light{display:none}
+.qfoot{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--glass-line)}.qs .qfoot .qlink{margin-right:auto;align-self:center}
+.term .tline.nf{white-space:pre;font-size:11px;line-height:13px;min-height:0;margin:0;padding-top:0;padding-bottom:0}.nf .art,.nf .key{color:#1793d1}.nf .key{font-weight:700}
+
+/* ---- skills: cards of chips ---- */
+.skcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-bottom:18px}
+.skcard{padding:14px;border-radius:12px;border:1px solid rgba(var(--ov),.11);background:rgba(var(--ov),.035);font-family:var(--sans)}
+.skcard.faint{border-style:dashed;background:none}
+.skhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.skhead h3{margin:0;font-size:13px;font-weight:600}
+.skcount{font-size:11px;color:var(--dim);padding:1px 8px;border-radius:99px;background:rgba(var(--ov),.08)}
+.skcard .pchips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.desk.desk .skcard .pchip.skchip{display:inline-flex;align-items:center;gap:7px;min-height:32px;margin:0;padding:4px 11px;border-radius:8px;border:1px solid rgba(var(--ov),.1);background:rgba(var(--ov),.06);color:var(--fg);font-size:12.5px}
+.desk.desk .skcard .skchip .tech{width:22px;height:22px;border-radius:5px}.desk.desk .skcard .skchip .tech img{width:16px;height:16px}
+.sknote{margin:11px 0 0;font-size:11.5px;line-height:1.45;color:var(--dim)}
+.sklabel{margin:0 0 10px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+
+/* ---- achievements: a plain dated list ---- */
+
+/* ---- experience: a quiet timeline in slate blue ---- */
+.roles{--role:#7fb2e5;font-family:var(--sans);max-width:660px}
+.desk[data-theme="light"] .roles{--role:#2563a0}
+.desk.desk .roles .tlitem .pcard,.desk.desk .roles .tlitem .pcard:hover{background:none;border:0;border-bottom:1px solid rgba(var(--ov),.12);border-radius:0;box-shadow:none;padding:0 0 18px}
+.desk.desk .roles .tlitem:last-child .pcard{border-bottom:0}
+.desk.desk .roles .tldot{width:9px;height:9px;border:0;border-radius:50%;background:var(--role);box-shadow:none}
+.desk.desk .roles h3{font-size:14.5px;font-weight:600}
+.desk.desk .roles .pperiod{padding:0;border:0;background:none;color:var(--dim);font-size:12px;font-weight:500}
+.desk.desk .roles .torg{margin:3px 0 8px;color:var(--role);font-size:12.5px}
+.desk.desk .roles .plist li{font-size:13px;line-height:1.55}
+.desk.desk .roles .plist li::marker{color:rgba(var(--ov),.4)}
+
+/* ---- about: single column, neutral ---- */
+.ablead,.abedu{max-width:660px;margin:16px 0;font:14px/1.65 var(--sans)}
+.abcta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.desk.desk .abbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:9px;border:1px solid rgba(var(--ov),.16);background:rgba(var(--ov),.06);color:var(--fg);font:500 13px var(--sans);text-decoration:none;cursor:pointer}
+.desk.desk .abbtn.main{background:var(--fg);border-color:var(--fg);color:var(--c151515)}
+.abbtn svg{width:16px;height:16px}
+.desk.desk .ghmap{margin:22px 0;padding:0;border:0;background:none}
+.ghtabs{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px}
+.desk.desk .ghtabs button{padding:5px 12px;border:0;border-radius:99px;background:none;color:var(--dim);font:12.5px var(--sans);cursor:pointer}
+.desk.desk .ghtabs button[aria-pressed="true"]{background:rgba(var(--ov),.1);color:var(--fg)}
+.desk.desk .ghmap .ghc.l0{background:rgba(var(--ov),.06)}
+.desk.desk .ghmap .ghc.l1{background:rgba(var(--ov),.24)}.desk.desk .ghmap .ghc.l2{background:rgba(var(--ov),.44)}
+.desk.desk .ghmap .ghc.l3{background:rgba(var(--ov),.66)}.desk.desk .ghmap .ghc.l4{background:rgba(var(--ov),.92)}
+.desk.desk .ghmap .ghc.snake{background:#3fb950}.desk.desk .ghmap .ghc.snake.head{background:#a5f3b4}
+.desk.desk .ghmap .ghc.pac{background:#facc15;border-radius:50%}.desk.desk .ghmap .ghc.pac.shut{border-radius:50% 0 0 50%}
+.desk.desk .ghmap .ghc.ghost{background:#f87171;border-radius:6px 6px 0 0}
+.desk.desk .ghmap .ghc.ship{background:#60a5fa}.desk.desk .ghmap .ghc.shot{background:#f97316;border-radius:50%}
+.abwork{margin-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.desk.desk .abproj{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border-radius:12px;border:1px solid rgba(var(--ov),.12);background:rgba(var(--ov),.035);color:var(--fg);font:13px/1.45 var(--sans);cursor:pointer}
+.desk.desk .abproj:hover{border-color:rgba(var(--ov),.32)}
+.abproj small{color:var(--dim)}
+
+/* ---- achievements: one centred feature card ---- */
+.pfbody:has(.honours){max-width:720px;margin:0 auto;width:100%;box-sizing:border-box}
+.honours{display:flex;flex-direction:column;gap:14px;font-family:var(--sans)}
+.honour{padding:24px;border-radius:14px;border:1px solid rgba(var(--ov),.12);border-top:3px solid var(--accent);background:rgba(var(--ov),.04)}
+.hotop{display:flex;align-items:center;gap:16px}.hotop h3{margin:0 0 4px;font-size:18px}.hotop p{margin:0;color:var(--dim);font-size:13px}
+.honour ul,.hodetail{margin:18px 0 0;padding:16px 0 0 18px;border-top:1px solid rgba(var(--ov),.1);font-size:13.5px;line-height:1.7}
+.honour li{margin-bottom:4px}

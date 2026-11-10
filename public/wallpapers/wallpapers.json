@@ -1,0 +1,23 @@
+[
+  {
+    "id": "nord",
+    "name": "Nord Window",
+    "file": "nord.jpg",
+    "accent": "#88c0d0",
+    "theme": "dark"
+  },
+  {
+    "id": "ristretto",
+    "name": "Ristretto City",
+    "file": "ristretto.jpg",
+    "accent": "#f08a4b",
+    "theme": "dark"
+  },
+  {
+    "id": "glitch",
+    "name": "Glitch",
+    "file": "glitch.jpg",
+    "accent": "#27d3c3",
+    "theme": "dark"
+  }
+]
