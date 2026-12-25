@@ -66,6 +66,7 @@ export function mountMusic(root: HTMLElement) {
   };
   const offline = () => { note.textContent = navigator.onLine ? 'Full tracks need a Spotify login in this browser; otherwise you may hear previews.' : 'You are offline. Spotify needs an internet connection.'; };
   addEventListener('online', offline); addEventListener('offline', offline); offline();
-  main.append(frame, note, open); box.append(side, main); root.append(box); draw();
+  const privacy = h('a', 'sp-open', 'Privacy note'); privacy.href = './privacy.html'; privacy.target = '_blank'; privacy.rel = 'noopener';
+  main.append(frame, note, open, privacy); box.append(side, main); root.append(box); draw();
   return () => { removeEventListener('online', offline); removeEventListener('offline', offline); };
 }

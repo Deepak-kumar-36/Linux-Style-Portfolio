@@ -3,6 +3,8 @@ export interface Wallpaper { id: string; name: string; /** Fixed UI accent; when
 
 // blobs: [x, y, radius (fraction of width), colour, alpha]
 export const WALLPAPERS: Wallpaper[] = [
+  // built in, so the default is right from the first paint: wallpapers.json loads a moment later
+  { id: 'img-nord', name: 'Nord Window', accent: '#88c0d0', theme: 'dark', base: ['#2e3440', '#2e3440'], blobs: [], image: 'nord.jpg' },
   { id: 'topo', name: 'Topo', accent: '#c3f542', base: ['#06080a', '#0a0f0c'], blobs: [], scene: 'topo' },
   { id: 'arch', name: 'Arch Blue', accent: '#1793d1', base: ['#07090d', '#0c1a27'], blobs: [], scene: 'arch' },
   { id: 'aubergine', name: 'Aubergine', accent: '#e95420', base: ['#2c001e', '#4a1239'], blobs: [[0.2, 0.15, 0.6, '#77216f', 0.42], [0.88, 0.95, 0.55, '#e95420', 0.34], [0.55, 0.5, 0.4, '#5e2750', 0.3]] },
@@ -13,8 +15,8 @@ export const WALLPAPERS: Wallpaper[] = [
   { id: 'dunes', name: 'Dunes', base: ['#2a1346', '#f28a5a'], blobs: [], scene: 'dunes' },
   { id: 'graphite', name: 'Graphite', base: ['#0d0e10', '#14161a'], blobs: [[0.7, 0.3, 0.5, '#7f93b5', 0.18], [0.2, 0.8, 0.4, '#4a5568', 0.22]], grid: true },
 ];
-export const DEFAULT_WALLPAPER = 'topo';
-export const wallpaperById = (id: string) => WALLPAPERS.find((w) => w.id === id) ?? WALLPAPERS[0];
+export const DEFAULT_WALLPAPER = 'img-nord';
+export const wallpaperById = (id: string) => WALLPAPERS.find((w) => w.id === id) ?? WALLPAPERS.find((w) => w.id === DEFAULT_WALLPAPER)!;
 
 export const FALLBACK_ACCENT = '#1793d1';
 
@@ -62,6 +64,9 @@ const cache = new Map<string, Rendered>(), custom = new Map<string, Rendered>();
 /** Render a wallpaper to a data URL and extract its accent. Browser only; cached. */
 export function renderWallpaper(id: string, w = 960, h = 540): Rendered {
   const own = custom.get(id); if (own) return own;   // a visitor image was rendered once at load
+  const picked = wallpaperById(id);
+  // a picture that has not been processed yet: show the file itself (absolute, because the lock screen reads it from a stylesheet)
+  if (picked.image) return custom.get(picked.id) ?? { url: new URL('wallpapers/' + picked.image, document.baseURI).href, accent: picked.accent ?? FALLBACK_ACCENT };
   const key = `${id}:${w}`; const hit = cache.get(key); if (hit) return hit;
   const wp = wallpaperById(id), c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d')!; drawWallpaper(ctx, wp, w, h);
@@ -128,7 +133,7 @@ export async function loadCustomWallpapers(base: string, f: typeof fetch = fetch
   let def: string | null = null;
   for (const x of list.slice(0, 12) as Record<string, unknown>[]) {
     if (!x || typeof x.file !== 'string' || !SAFE_FILE.test(x.file)) continue;
-    const id = 'img-' + String(x.id ?? x.file).replace(/[^\w-]/g, '').slice(0, 24); if (!id || WALLPAPERS.some((w) => w.id === id)) continue;
+    const id = 'img-' + String(x.id ?? x.file).replace(/[^\w-]/g, '').slice(0, 24); const builtIn = WALLPAPERS.find((w) => w.id === id); if (!id || (builtIn && !builtIn.image)) continue;
     try {
       const img = new Image(); img.decoding = 'async'; img.src = base + encodeURIComponent(x.file); await img.decode();
       const c = document.createElement('canvas'); c.width = COVER_W; c.height = COVER_H; const ctx = c.getContext('2d')!;
@@ -136,7 +141,7 @@ export async function loadCustomWallpapers(base: string, f: typeof fetch = fetch
       const small = document.createElement('canvas'); small.width = 64; small.height = 36; const sc = small.getContext('2d')!; sc.drawImage(c, 0, 0, 64, 36);
       const accent = typeof x.accent === 'string' && /^#[0-9a-f]{6}$/i.test(x.accent) ? x.accent : accentFromPixels(sc.getImageData(0, 0, 64, 36).data);
       custom.set(id, { url: c.toDataURL('image/jpeg', 0.92), accent });
-      WALLPAPERS.unshift({ id, name: typeof x.name === 'string' ? x.name.slice(0, 30) : 'My wallpaper', accent, theme: x.theme === 'light' ? 'light' : 'dark', base: ['#000', '#000'], blobs: [], image: x.file });
+      if (!builtIn) WALLPAPERS.unshift({ id, name: typeof x.name === 'string' ? x.name.slice(0, 30) : 'My wallpaper', accent, theme: x.theme === 'light' ? 'light' : 'dark', base: ['#000', '#000'], blobs: [], image: x.file });
       if (x.default === true && !def) def = id;
     } catch { /* unreadable image: skip it */ }
   }

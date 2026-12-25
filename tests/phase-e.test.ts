@@ -82,7 +82,7 @@ describe('classic desktop: icons, apps and wallpapers', () => {
     expect(searchApps('git hub').map((a) => a.id)).toContain('projects');
   });
   it('wallpaper ids are unique, the new ones are present, and the default exists', () => {
-    const ids = WALLPAPERS.map((w) => w.id); expect(new Set(ids).size).toBe(ids.length); expect(ids).toContain('aurora'); expect(ids).toContain('dunes'); expect(ids).toContain(DEFAULT_SETTINGS.wallpaper);
+    const ids = WALLPAPERS.map((w) => w.id); expect(new Set(ids).size).toBe(ids.length); expect(ids).toContain('aurora'); expect(ids).toContain('dunes'); expect(ids).toContain(DEFAULT_SETTINGS.wallpaper); expect(DEFAULT_SETTINGS.wallpaper).toBe('img-nord');
   });
 });
 

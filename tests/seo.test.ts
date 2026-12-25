@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aboutHtml, indexHtml, robots, siteUrl, sitemap } from '../src/seo/build';
+import { aboutHtml, indexHtml, privacyHtml, robots, siteUrl, sitemap } from '../src/seo/build';
 
 const page = '<head><title>Workstation</title></head><body></body>';
 
@@ -20,6 +20,9 @@ describe('seo', () => {
   it('never invents an address', () => {
     expect(indexHtml(page, '')).not.toMatch(/canonical|og:image/);
     expect(robots('')).not.toContain('Sitemap');
+  });
+  it('names every outside service on the privacy page', () => {
+    for (const s of ['GitHub Pages', 'Spotify', 'jogruber']) expect(privacyHtml()).toContain(s);
   });
   it('lists both pages in the sitemap', () => {
     expect(sitemap('https://example.com/', '2026-12-25').match(/<loc>/g)).toHaveLength(2);

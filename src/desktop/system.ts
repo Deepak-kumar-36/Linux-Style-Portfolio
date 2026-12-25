@@ -28,6 +28,8 @@ export class System {
     if (!['auto', 'light', 'dark'].includes(this.settings.theme)) this.settings.theme = DEFAULT_SETTINGS.theme;   // a damaged saved value follows the browser
   }
   subscribe(fn: () => void) { this.subs.add(fn); return () => this.subs.delete(fn); }
+  /** Repaint without changing anything (the wallpaper pictures have arrived). */
+  refresh() { this.subs.forEach((f) => f()); }
   /** Change a setting (persisted) and notify subscribers. */
   set<K extends keyof Settings>(k: K, v: Settings[K]) { this.settings[k] = v; if (k === 'wallpaper') this.settings.theme = wallpaperById(v as string).theme ?? 'dark'; try { this.store?.setItem(SKEY, JSON.stringify(this.settings)); } catch { /* ignore */ } this.subs.forEach((f) => f()); }
 }

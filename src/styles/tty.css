@@ -73,10 +73,10 @@
 /* ---- lock screen: login prompt ---- */
 .desk.desk .lock{font-family:var(--mono)}
 .desk.desk .lktime{font-size:96px;font-weight:700;letter-spacing:-.05em}
-.desk.desk .lkdate{font-size:15px;font-weight:400;text-transform:lowercase;letter-spacing:.04em;color:var(--accent)}
+.desk.desk .lkdate{font-size:15px;font-weight:400;text-transform:lowercase;letter-spacing:.04em;color:#eceff4}
 .desk.desk .lkavatar{border-radius:0;background:#0b0f0e;border:1px solid var(--accent);color:var(--accent);box-shadow:6px 6px 0 rgba(0,0,0,.6)}.desk.desk .lkavatar .avimg{border-radius:0}
-.desk.desk .lkname{margin-top:18px;font-size:16px;text-transform:lowercase}.desk.desk .lkname::before{content:"login: ";color:var(--dim);font-weight:400}
-.desk.desk .lkhint{font-size:13px;color:var(--dim)}.desk.desk .lkhint::before{content:"> ";color:var(--accent)}
+.desk.desk .lkname{margin-top:18px;font-size:16px;text-transform:lowercase}.desk.desk .lkname::before{content:"login: ";color:#d8dee9;font-weight:400}
+.desk.desk .lkhint{font-size:13px;color:#eceff4}.desk.desk .lkhint::before{content:"> ";color:var(--accent)}
 
 /* ---- desktop icons: one quiet column on the right ---- */
 .desk.desk.classic:not(.compact) .dicons{display:grid;position:absolute;left:auto;right:14px;top:calc(var(--tb) + 14px);bottom:14px;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:88px;grid-auto-rows:90px;gap:4px;align-content:start;pointer-events:none}

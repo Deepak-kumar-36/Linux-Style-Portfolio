@@ -180,7 +180,8 @@ export function mountContact(el: HTMLElement, ctx: AppCtx) {
     };
     copy.onclick = () => { navigator.clipboard?.writeText(c.email).then(() => { status.textContent = 'Address copied.'; }, () => { status.textContent = c.email; }) ?? (status.textContent = c.email); };
     const row = h('div', 'pacts'); row.append(open, copy);
-    form.append(field('Name or email', from), field('Subject', subject), field('Message', msg), row, status); b.append(form);
+    const privacy = h('a', 'plink', 'Privacy note') as HTMLAnchorElement; privacy.href = './privacy.html'; privacy.target = '_blank'; privacy.rel = 'noopener';
+    form.append(field('Name or email', from), field('Subject', subject), field('Message', msg), row, status, privacy); b.append(form);
   });
 }
 

@@ -17,7 +17,7 @@ export function mountTerminal(el: HTMLElement, ctx: AppCtx) {
   });
   const root = h('div', 'term'), log = h('div', 'tlog'), row = h('div', 'trow'), pr = h('span', 'prompt'), input = h('input') as HTMLInputElement;
   input.setAttribute('aria-label', 'Terminal input'); input.spellcheck = false; input.autocomplete = 'off';
-  row.append(pr, input); root.append(log, row); el.append(root);
+  log.setAttribute('role', 'log'); row.append(pr, input); root.append(log, row); el.append(root);
   const say = (t: string, cls = '') => { if (!t) return; for (const l of t.replace(/\n$/, '').split('\n')) { const d = h('div', 'tline ' + cls); d.textContent = l; log.append(d); } };
   /** neofetch: logo and labels in Arch blue. */
   const art = (out: string) => out.replace(/\n$/, '').split('\n').forEach((l) => {

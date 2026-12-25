@@ -32,7 +32,8 @@ void loadCustomWallpapers(new URL('wallpapers/', document.baseURI).href).then((d
   // a wallpaper marked "default" is applied once per visitor; after that their own choice wins
   let first = true; try { first = localStorage.getItem('ws.defwall') !== def; if (def && first) localStorage.setItem('ws.defwall', def); } catch { /* storage blocked */ }
   const old = ['aubergine', 'mocha'].includes(sys.settings.wallpaper);   // earlier default themes, never picked by the visitor
-  sys.set('wallpaper', def && first ? def : old ? DEFAULT_WALLPAPER : sys.settings.wallpaper);
+  const next = def && first ? def : old ? DEFAULT_WALLPAPER : sys.settings.wallpaper;
+  if (next !== sys.settings.wallpaper) sys.set('wallpaper', next); else sys.refresh();   // setting it again would undo a light/dark choice
 });
 comp.hooks.launcher = () => shell.toggleLauncher();
 if (comp.wins.size === 0) comp.run('exec', 'me');   // greet visitors with the About window

@@ -75,7 +75,8 @@ export class Shell {
     ], (o) => { this.actBtn.classList.toggle('on', o); this.dock.setGridOpen(o); });
     this.start = this.launcher;
     this.nhist.hidden = true; this.nhist.setAttribute('aria-label', 'Notification history'); this.qs.hidden = true; this.qs.setAttribute('aria-label', 'Quick settings');
-    this.root.append(this.wall, this.icons.root, this.layer, this.dock.root, this.topbar, this.toasts, this.nhist, this.qs, this.start.root, this.ctxMenu.root, this.launcher.root);
+    this.live.setAttribute('role', 'status');
+    this.root.append(this.live, this.wall, this.icons.root, this.layer, this.dock.root, this.topbar, this.toasts, this.nhist, this.qs, this.start.root, this.ctxMenu.root, this.launcher.root);
     this.lockScreen = new LockScreen(() => this.wall.style.backgroundImage, pf.name, pf.role, photoUrl(pf)); this.root.append(this.lockScreen.root);
     this.root.addEventListener('pointermove', (e) => {   // bars are hidden while a window fills the screen: touch the top or bottom edge to peek, move away to hide
       if (!this.root.classList.contains('bare')) return;
@@ -143,7 +144,7 @@ export class Shell {
       w.frame.classList.toggle('focus', p.visible && p.win.id === c.focused);
       const maxed = p.win.maximized || c.compact;
       w.frame.classList.toggle('fs', maxed); w.root.classList.toggle('max', maxed);
-      if (w.ttl.textContent !== p.win.title) w.ttl.textContent = p.win.title;
+      if (w.ttl.textContent !== p.win.title) { w.ttl.textContent = p.win.title; w.root.setAttribute('role', 'group'); w.root.setAttribute('aria-label', `${p.win.title} window`); }
       if (w.ticoApp !== p.win.app) { w.ticoApp = p.win.app; w.tico.textContent = ''; w.tico.append(iconEl(p.win.app, 20)); }
       if (w.maxed !== maxed) { w.maxed = maxed; w.maxBtn.textContent = ''; w.maxBtn.append(maxed ? GLYPH.restore() : GLYPH.max()); const l = maxed ? 'Restore' : 'Maximize'; w.maxBtn.title = l; w.maxBtn.setAttribute('aria-label', l); }
       if (p.visible !== w.visible) {
@@ -165,13 +166,17 @@ export class Shell {
 
   /** Paint the wallpaper, its accent colour and the brightness. */
   private applyStyle() {
-    const set = this.sys.settings, sig = `${set.wallpaper}|${set.brightness}`;
+    const set = this.sys.settings;
+    let r: ReturnType<typeof renderWallpaper> | undefined; try { r = renderWallpaper(set.wallpaper); } catch { /* no canvas: keep the flat background */ }
+    // compare the picture, not its id: the same id shows a new picture once wallpapers.json has loaded
+    const sig = `${r?.url}|${set.wallpaper}|${set.brightness}`;
     if (sig === this.styleSig) return;
     this.styleSig = sig; const st = this.root.style, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     st.filter = set.brightness < 100 ? `brightness(${set.brightness / 100})` : '';
-    if (set.wallpaper === this.wallSig) return;   // the brightness slider must not reload the picture
-    this.wallSig = set.wallpaper;
-    let accent = '#1793d1'; try { const r = renderWallpaper(set.wallpaper); accent = r.accent; this.wall.style.backgroundImage = `url(${r.url})`; } catch { /* no canvas: keep the flat background */ }
+    const wall = r?.url ?? '';
+    if (wall === this.wallSig) return;   // the brightness slider must not reload the picture
+    this.wallSig = wall;
+    const accent = r?.accent ?? '#1793d1'; if (r) this.wall.style.backgroundImage = `url("${r.url}")`;
     this.lockScreen?.refresh();
     for (const [k, v] of [['--bw', '1px'], ['--r', '6px'], ['--accent', accent], ['--col-active', accent], ['--col-inactive', 'rgba(38,41,50,1)'], ['--dur', reduced ? '0ms' : '240ms'], ['--ease', 'cubic-bezier(0.2,0.8,0.2,1)']]) st.setProperty(k, v);
     this.wsMs = reduced ? 0 : 200;
@@ -187,6 +192,8 @@ export class Shell {
       b.setAttribute('aria-pressed', String(w.id === fid)); b.append(iconEl(w.app, 22), el('span', '', w.title)); b.onclick = () => c.taskbarClick(w.id); this.tasks.append(b);
     });
   }
+  private announced = 0;
+  private live = el('div', 'sr-only');   // toasts are redrawn as a group, so new ones are read out from here
   private toured = false;
   /** One welcome notification with the basics, the first time the desktop is opened (it also stays in the notification history). */
   private tour() {
@@ -259,6 +266,7 @@ export class Shell {
     const sig = this.nOpen + '|' + unread + '|' + n.items.map((x) => x.id + (x.toast ? 't' : '')).join(',');
     if (sig === this.nsig) return; this.nsig = sig;
     this.toasts.textContent = '';
+    const latest = n.toasts[n.toasts.length - 1]; if (latest && latest.id > this.announced) { this.announced = latest.id; this.live.textContent = `${latest.title}. ${latest.body}`; }
     n.toasts.slice(-4).forEach((x) => {
       const t = el('button', 'toast ' + x.urgency); t.append(el('b', '', x.title), el('span', 'dim', x.body)); t.title = `${x.app} · click to dismiss`;
       t.onclick = () => n.dismissToast(x.id); this.toasts.append(t);
@@ -277,10 +285,13 @@ export class Shell {
   // ---- quick settings ------------------------------------------------------------------------------------
   private toggleQs(open = !this.qsOpen) {
     this.qsOpen = open; if (open) this.toggleHistory(false);
-    this.qs.hidden = !open; if (open) this.buildQs();
+    const inside = this.qs.contains(document.activeElement);
+    this.qs.hidden = !open; this.qsBtn.setAttribute('aria-expanded', String(open));
+    if (open) { this.buildQs(); this.qs.querySelector('button')?.focus({ preventScroll: true }); } else if (inside) this.qsBtn.focus({ preventScroll: true });
   }
   private buildQs() {
-    const sys = this.sys, st = sys.settings; this.qs.textContent = '';
+    const sys = this.sys, st = sys.settings, held = this.qs.contains(document.activeElement) ? document.activeElement!.getAttribute('aria-label') : null;
+    this.qs.textContent = '';
     const btn = (cls: string, label: string, fn: () => void, ...kids: (Node | string)[]) => { const b = el('button', cls); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.append(...kids); b.onclick = fn; return b; };
     const section = (title: string, ...kids: Node[]) => { const d = el('div', 'qsec'); d.append(el('span', 'qhead', title), ...kids); this.qs.append(d); };
 
@@ -304,6 +315,7 @@ export class Shell {
     const foot = el('div', 'qfoot');
     foot.append(more, btn('qicon', 'Lock screen', () => { this.toggleQs(false); this.lockScreen.lock(); }, ui('lock')), btn('qicon', 'Restart', () => location.reload(), ui('power')));
     this.qs.append(foot);
+    if (held) Array.from(this.qs.querySelectorAll<HTMLElement>('[aria-label]')).find((e) => e.getAttribute('aria-label') === held)?.focus({ preventScroll: true });   // rebuilding keeps your place
   }
 
 
@@ -335,6 +347,7 @@ export class Launcher {
   constructor(private entries: () => Entry[], private onToggle: (open: boolean) => void) {
     this.root.hidden = true; this.root.setAttribute('role', 'dialog'); this.root.setAttribute('aria-label', 'Search');
     this.input.placeholder = 'type to search…'; this.input.setAttribute('aria-label', 'Search apps, sections and actions'); this.input.spellcheck = false;
+    this.list.id = 'run-list'; this.list.setAttribute('role', 'listbox'); this.input.setAttribute('role', 'combobox'); this.input.setAttribute('aria-controls', 'run-list'); this.input.setAttribute('aria-expanded', 'true');
     const head = el('div', 'lhead'); head.append(el('span', 'lprompt', 'run'), this.input, this.count);
     const box = el('div', 'lbox'); box.append(head, this.list, el('div', 'lfoot', '↑↓ select   ↵ open   esc close')); this.root.append(box);
     this.root.addEventListener('pointerdown', (e) => { if (e.target === this.root) this.close(); });
@@ -355,11 +368,12 @@ export class Launcher {
     this.items = all.filter((a) => words.every((w) => `${a.title} ${a.tag} ${a.words}`.toLowerCase().includes(w)))
       .sort((a, b) => (words[0] ? Number(b.title.toLowerCase().startsWith(words[0])) - Number(a.title.toLowerCase().startsWith(words[0])) : 0));
     this.count.textContent = `${this.items.length}/${all.length}`; this.list.textContent = '';
-    if (!this.items.length) { this.list.append(el('li', 'none', 'no matches')); return; }
+    if (!this.items.length) { this.input.removeAttribute('aria-activedescendant'); this.list.append(el('li', 'none', 'no matches')); return; }
     this.items.forEach((a, i) => {
-      const li = el('li', i === this.sel ? 'sel' : ''); li.append(iconEl(a.icon, 22), el('span', '', a.title), el('small', '', a.tag));
-      li.onclick = () => this.run(a); li.onmousemove = () => { if (this.sel === i) return; this.list.children[this.sel]?.classList.remove('sel'); this.sel = i; li.classList.add('sel'); }; this.list.append(li);
+      const li = el('li', i === this.sel ? 'sel' : ''); li.id = 'run-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === this.sel)); li.append(iconEl(a.icon, 22), el('span', '', a.title), el('small', '', a.tag));
+      li.onclick = () => this.run(a); li.onmousemove = () => { if (this.sel === i) return; this.list.children[this.sel]?.classList.remove('sel'); this.list.children[this.sel]?.setAttribute('aria-selected', 'false'); this.sel = i; li.classList.add('sel'); li.setAttribute('aria-selected', 'true'); this.input.setAttribute('aria-activedescendant', li.id); }; this.list.append(li);
     });
+    this.input.setAttribute('aria-activedescendant', 'run-' + this.sel);
     this.list.querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
   }
 }

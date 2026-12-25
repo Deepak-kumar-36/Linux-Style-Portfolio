@@ -41,6 +41,9 @@ export class LockScreen {
   get locked() { return this.on; }
   wallpaperCss() { return this.wallpaper(); }
 
+  /** While locked, the desktop underneath is out of reach of the keyboard and screen readers. */
+  private cover(on: boolean) { for (const e of Array.from(this.root.parentElement?.children ?? [])) if (e !== this.root) (e as HTMLElement).inert = on; }
+
   /** Update the clock text, and only touch the page when the minute has changed. */
   private tick = () => {
     const d = new Date(), hm = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), day = d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
@@ -52,7 +55,7 @@ export class LockScreen {
     if (this.on) return; this.on = true; this.shown = '';
     this.root.classList.remove('up'); this.tick();
     this.root.style.setProperty('--lkwall', this.wallpaper() || 'none');   // once per lock, not on a timer
-    this.root.hidden = false;
+    this.root.hidden = false; this.cover(true);
     this.timer = window.setInterval(this.tick, 5000);
     addEventListener('keydown', this.key, true);
     window.setTimeout(() => { if (this.live) this.root.focus({ preventScroll: true }); }, 50);
@@ -65,12 +68,12 @@ export class LockScreen {
   }
   /** Drop the lock at once, without the fade (used when the laptop is switched off). */
   dismiss() {
-    if (!this.on) return; this.on = false; clearInterval(this.timer); removeEventListener('keydown', this.key, true); this.root.hidden = true; this.root.classList.remove('up'); this.onChange?.();
+    if (!this.on) return; this.on = false; clearInterval(this.timer); removeEventListener('keydown', this.key, true); this.cover(false); this.root.hidden = true; this.root.classList.remove('up'); this.onChange?.();
   }
   unlock() {
     if (!this.on) return; this.on = false;
     clearInterval(this.timer); removeEventListener('keydown', this.key, true);
-    this.root.classList.add('up');
+    this.root.classList.add('up'); this.cover(false);
     window.setTimeout(() => { if (!this.on) this.root.hidden = true; }, 220);
     this.onUnlock?.(); this.onChange?.();
   }

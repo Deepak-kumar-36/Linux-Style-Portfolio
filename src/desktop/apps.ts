@@ -30,6 +30,7 @@ function mountWallpapers(el: HTMLElement, ctx: AppCtx) {
     grid.textContent = '';
     for (const wp of WALLPAPERS) {
       const b = h('button', 'wallitem' + (ctx.sys.settings.wallpaper === wp.id ? ' on' : '')), img = new Image(); let accent = '#888';
+      b.setAttribute('aria-pressed', String(ctx.sys.settings.wallpaper === wp.id));
       try { const r = renderWallpaper(wp.id, 320, 180); img.src = r.url; accent = r.accent; } catch { /* no canvas */ }
       img.alt = ''; const label = h('span'), dot = h('i', 'dot'); dot.style.background = accent; label.append(dot, document.createTextNode(wp.name));
       b.append(img, label); b.onclick = () => ctx.sys.set('wallpaper', wp.id); grid.append(b);

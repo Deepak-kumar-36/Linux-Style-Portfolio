@@ -75,6 +75,36 @@ ${headTags(site, 'about.html')}
 <main>
 ${content()}
 </main>
+<p><a href="./privacy.html">Privacy</a></p>
+</body>
+</html>
+`;
+
+/** What the site stores and which outside services it talks to. Keep it true when either changes. */
+export const privacyHtml = () => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | ${esc(profile.name)}</title>
+<style>body{max-width:720px;margin:0 auto;padding:24px 18px 48px;background:#0b0f0e;color:#e6e6e6;font:16px/1.65 system-ui,sans-serif}a{color:#88c0d0}h1,h2{line-height:1.25}h2{margin-top:1.8em}</style>
+</head>
+<body>
+<p><a href="./">Back to the desktop</a></p>
+<main>
+<h1>Privacy</h1>
+<p>This portfolio has no accounts, no analytics and no advertising. The contact form opens your own email app; the page itself sends nothing.</p>
+<h2>Saved in your browser</h2>
+<p>Your settings (wallpaper, light or dark, volume, brightness), files you create on the desktop, Spotify links you add and a short-lived copy of the GitHub activity graph are kept in your own browser. Clearing this site's data removes them.</p>
+<h2>Other services</h2>
+<ul>
+<li><b>GitHub Pages</b> hosts the site and may log technical details such as your IP address. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+<li><b>Spotify</b>: opening the Spotify app loads Spotify's player, which may set cookies. See <a href="https://www.spotify.com/legal/privacy-policy/">Spotify's privacy policy</a>.</li>
+<li><b>github-contributions-api.jogruber.de</b> may be contacted to refresh the GitHub activity graph, and receives your IP address as any web request does.</li>
+</ul>
+<h2>Questions</h2>
+<p><a href="mailto:${esc(profile.contact.email)}">${esc(profile.contact.email)}</a></p>
+</main>
 </body>
 </html>
 `;

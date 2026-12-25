@@ -14,3 +14,5 @@ label{display:block;color:var(--muted)}input[type=range]{width:100%;accent-color
 [data-mode=entering] #help,[data-mode=leaving] #help,[data-mode=desktop] #help,[data-mode=flat] #help{opacity:0;pointer-events:none}
 [data-mode=desktop] #gl,[data-mode=flat] #gl{visibility:hidden}
 [data-mode=flat] .pbtn.room{display:none}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

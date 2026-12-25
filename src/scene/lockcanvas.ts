@@ -32,7 +32,7 @@ export class LockCanvas {
     const g = this.g, cw = g.canvas.width, ch = g.canvas.height;
     const H = parseFloat((this.lock.parentElement as HTMLElement).style.height) || 720, k = ch / H, W = cw / k;
     const css = getComputedStyle(this.lock), v = (n: string, d: string) => css.getPropertyValue(n).trim() || d;
-    const accent = v('--accent', '#c3f542'), dim = v('--dim', '#8a8f98'), mono = v('--mono', '"JetBrains Mono", monospace');
+    const accent = v('--accent', '#88c0d0'), mono = v('--mono', '"JetBrains Mono", monospace');
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0b0d11'; g.fillRect(0, 0, cw, ch);
     const w = this.wall;
     if (w && w.complete && w.naturalWidth && !w.dataset.bad) {   // background-size: cover
@@ -56,7 +56,7 @@ export class LockCanvas {
     const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AaPp]\.?[Mm]\.?$/, '');
     g.textAlign = 'center';
     text(time, cx, top + 52, 96, 700, '#fff', -4.8);
-    text(d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }).toLowerCase(), cx, top + 114, 15, 400, accent, 0.6);
+    text(d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }).toLowerCase(), cx, top + 114, 15, 400, '#eceff4', 0.6);
     // square avatar with its offset shadow
     const x = cx - 46, y = top + 168;
     g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x + 6, y + 6, 92, 92);
@@ -69,8 +69,8 @@ export class LockCanvas {
       text(this.info.name.split(/\s+/).filter(Boolean).slice(0, 2).map((c) => c[0]).join('').toUpperCase() || '?', cx, y + 46, 34, 600, accent, 0.7);
     }
     g.lineWidth = 1; g.strokeStyle = accent; g.strokeRect(x + 0.5, y + 0.5, 91, 91);
-    pair('login: ', dim, this.info.name.toLowerCase(), '#fff', 700, top + 289, 16);
-    pair('> ', accent, 'Click the screen to start', dim, 400, top + 338, 13);
+    pair('login: ', '#d8dee9', this.info.name.toLowerCase(), '#fff', 700, top + 289, 16);
+    pair('> ', accent, 'Click the screen to start', '#eceff4', 400, top + 338, 13);
     g.restore(); this.tex.needsUpdate = true;
   }
 }
