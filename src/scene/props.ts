@@ -54,12 +54,18 @@ export function buildProps(room: THREE.Group, pick: THREE.Mesh[]) {
   swapIn('mechanical-keyboard.glb', room, pick, room.children.slice(from), { x: 3.3, y: TOP, z: 1.8, scale: 10, label: 'Mechanical keyboard' });
   cyl(0.45, 0.55, 0.12, 0x222226, -2.6, TOP + 0.06, -2.2);
   cyl(0.07, 0.07, 1.5, 0x222226, -2.6, TOP + 0.8, -2.2);
+  from = room.children.length;
   part(new THREE.TorusGeometry(0.6, 0.09, 10, 24, Math.PI), M(0x17181b), -2.6, TOP + 1.2, -2.2, 'Headphones', room, pick);
   [-0.6, 0.6].forEach((x) => part(new THREE.SphereGeometry(1, 20, 16), M(0x222226, 0.5), -2.6 + x, TOP + 1.05, -2.2, 'Headphones', room, pick).scale.set(0.2, 0.38, 0.3));
+  // the height puts the inside of the headband on top of the stand
+  swapIn('headphones.glb', room, pick, room.children.slice(from), { x: -2.6, y: TOP + 0.25, z: -2.2, scale: 7.5, label: 'Headphones' });
   const ball = (r: number, x: number, y: number, z: number) => part(new THREE.SphereGeometry(r, 16, 12), M(0xfacc15, 0.4), x, y, z, 'Rubber duck', room, pick);
   ball(0.3, 2.3, TOP + 0.25, -1.3); ball(0.19, 2.42, TOP + 0.6, -1.2); box(0.18, 0.07, 0.14, 0xf97316, 2.56, TOP + 0.58, -1.09, 'Rubber duck');
+  from = room.children.length;
   cyl(0.28, 0.25, 0.7, 0x2563eb, -5.6, TOP + 0.35, 1, 'Pen holder');
   [-0.1, 0.02, 0.12].forEach((x, i) => cyl(0.035, 0.035, 0.9, colors[i], -5.6 + x, TOP + 0.85, 1));
+  // the set is off-centre in its file, hence the offsets from (-5.35, 1)
+  swapIn('pen-cups.glb', room, pick, room.children.slice(from), { x: -5.54, y: TOP, z: 0.74, scale: 10, label: 'Pen cups' });
 
   // chair (pushed aside so it never blocks the screen), bed, bag, bat
   box(2.8, 0.55, 2.7, 0x30343c, -4, 4.6, 6, 'Chair'); box(2.6, 3, 0.45, 0x30343c, -4, 6.6, 7.35, 'Chair').rotation.x = 0.1; box(0.3, 1.8, 0.15, 0x17181b, -4, 5.3, 7.4);
@@ -76,10 +82,12 @@ export function buildProps(room: THREE.Group, pick: THREE.Mesh[]) {
   box(0.75, 4.6, 0.25, 0xd6a96a, -6.6, 2.6, -3.3, 'Cricket bat'); cyl(0.14, 0.14, 1.8, 0x1f2937, -6.6, 5.8, -3.3, 'Cricket bat');
 
   // study lamp with its own warm light, and a rug
+  from = room.children.length;
   cyl(0.45, 0.5, 0.1, 0x1f2937, -5.4, TOP + 0.05, -1.4, 'Study lamp');
   cyl(0.06, 0.06, 2.2, 0x9ca3af, -5.25, TOP + 1.1, -1.4).rotation.z = -0.15; cyl(0.06, 0.06, 1.4, 0x9ca3af, -4.55, TOP + 2.35, -1.4).rotation.z = -1.2;
   cyl(0.18, 0.55, 0.65, 0xb91c1c, -3.85, TOP + 2.4, -1.4, 'Study lamp').rotation.z = 0.35;
-  const beam = new THREE.SpotLight(0xffc98a, 0.8, 14, 0.85, 0.7); beam.position.set(-3.8, TOP + 2.2, -1.4); beam.target.position.set(-2.6, TOP, 0.2);
+  swapIn('desk-lamp.glb', room, pick, room.children.slice(from), { x: -5.2, y: TOP, z: -1.4, scale: 7.5, turn: 2.34, label: 'Study lamp' });
+  const beam = new THREE.SpotLight(0xffc98a, 0.8, 14, 0.85, 0.7); beam.position.set(-3.9, TOP + 3, -0.85); beam.target.position.set(-2.9, TOP, 0.3);
   room.add(beam, beam.target);
   const rug = part(new THREE.CircleGeometry(5.5, 48), M(0x8c3b32, 1, 0, {}), 0, 0.03, 4, 'Rug', room, pick, false);
   rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true;
