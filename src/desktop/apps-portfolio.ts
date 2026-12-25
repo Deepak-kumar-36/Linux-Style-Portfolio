@@ -56,6 +56,7 @@ export function mountAbout(el: HTMLElement, ctx: AppCtx) {
       const href = safeHref(url); if (!href) continue;
       const a = h('a', 'pchipbtn') as HTMLAnchorElement; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; const id = label.toLowerCase(); a.append(isBrand(id) ? brandEl(id) : svg(g, 'currentColor', 1.7), document.createTextNode(label)); soc.append(a);
     }
+    const plain = h('a', 'pchipbtn', 'Text version') as HTMLAnchorElement; plain.href = 'about.html'; plain.target = '_blank'; plain.rel = 'noopener'; soc.append(plain);
     hero.append(av, who); b.append(hero);
     const building = d.projects.filter((x) => x.status).map((x) => x.name);
     b.append(h('p', 'ablead', p.bio + (building.length ? ` Currently building ${building.slice(0, 2).join(' and ')}.` : '')));
