@@ -1,131 +1,141 @@
-<div align="center">
+# Linux Style Portfolio
 
-# Workstation
+[**Explore the live portfolio**](https://thedeepakkumar.xyz/)
 
-**A portfolio you can use like a computer: a Linux-style desktop running on a laptop inside a 3D room.**
+A personal portfolio built with TypeScript, Three.js and Vite. Take a seat in a 3D room, open the laptop and explore a Linux-style desktop. Browse projects and experience in About Me, or open the terminal to explore the virtual file system.
 
-[**Visit thedeepakkumar.xyz**](https://thedeepakkumar.xyz/)
+## Wallpaper previews
 
-![Version](https://img.shields.io/badge/version-1.52.0-88c0d0)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-0.128-000000?logo=threedotjs&logoColor=white)
-
-<img src="public/og.png" alt="Deepak Kumar, Linux-style OS Portfolio" width="800">
-
-</div>
-
-## About
-
-Workstation is the personal portfolio of **Deepak Kumar**, a Computer Science undergraduate at CGC University, Mohali. Instead of a scrolling page, visitors sit down at a desk, unlock a laptop and explore projects, skills and experience as apps.
+| Nord Window (default) | Ristretto City | Glitch |
+|:---:|:---:|:---:|
+| <img src="public/wallpapers/nord.jpg" alt="Nord Window wallpaper" width="260"> | <img src="public/wallpapers/ristretto.jpg" alt="Ristretto City wallpaper" width="260"> | <img src="public/wallpapers/glitch.jpg" alt="Glitch wallpaper" width="260"> |
 
 ## Features
 
-- **3D room** with a laptop, desk props and a first-person sit-down intro
-- **Desktop environment** with a lock screen, top bar, dock, app grid and movable windows
-- **Terminal and file system** with commands such as `ls`, `cd`, `cp` and `mv`
-- **Portfolio apps** for About, Projects, Skills, Experience, Education, Achievements, Contact and Resume
-- **Spotify app** with playlists, plus links you add yourself (saved in your browser)
-- **GitHub heatmap** that loads live data and falls back to a saved snapshot
-- **Phone layout** for small screens
-- **SEO and accessibility**: generated metadata, sitemap, text-only About page, privacy page and a 404 page
+- **3D room** — A first-person sit-down introduction, a laptop and detailed desk props.
+- **Desktop** — A lock screen, top bar, dock, app grid, movable windows and a phone layout for small screens.
+- **Portfolio** — About, Projects, Skills, Experience, Education, Achievements, Contact and Resume.
+- **Terminal and Files** — Explore a shared virtual file system through commands or the file manager.
+- **Spotify** — Add links to your favourite playlists, albums or tracks.
+- **GitHub activity** — View a live contribution heatmap with a saved snapshot for offline use.
+- **Desktop controls** — Change wallpapers, use keyboard shortcuts, check notifications and open quick settings.
+- **Site pages** — Generated SEO metadata, a sitemap, a text-only version, a privacy page and a custom 404 page.
 
-## Wallpapers
+## Running locally
 
-| Nord Window (default) | Glitch | Ristretto |
-|:---:|:---:|:---:|
-| <img src="public/wallpapers/nord.jpg" alt="Nord wallpaper" width="260"> | <img src="public/wallpapers/glitch.jpg" alt="Glitch wallpaper" width="260"> | <img src="public/wallpapers/ristretto.jpg" alt="Ristretto wallpaper" width="260"> |
+Use Node.js 22 to match the deployment environment. Clone this repository, open the project folder in a terminal and run the following commands.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The page updates as you edit the source files.
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Check types and build the site into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Run the test suite |
+| `npm run typecheck` | Check TypeScript types without building |
+| `npm run fetch:github` | Save a fresh GitHub contribution snapshot |
+
+## Customising
+
+| What to change | Where to edit |
+|---|---|
+| Portfolio content | Edit the JSON files in `src/content/`. |
+| Photo, resume and link preview | Replace `public/profile.jpg`, `public/resume.pdf` and `public/og.png`. |
+| Spotify links | Edit `src/content/spotify.json`. |
+| GitHub heatmap | Set `githubUser` in `src/content/profile.json`, then run `npm run fetch:github`. |
+| Wallpapers | Add images to `public/wallpapers/` and register them in `public/wallpapers/wallpapers.json`. |
+| Keyboard shortcuts | Edit `src/desktop/shortcuts.ts`. |
+| Site URL | Update `vite.config.ts` or set `SITE_URL` when building. |
+
+To build for a different domain in a POSIX shell, replace the example URL below with your own.
+
+```bash
+SITE_URL=https://example.com npm run build
+```
 
 ## Keyboard shortcuts
 
 | Shortcut | Action |
 |---|---|
 | `Alt + D` | Search apps |
-| `Alt + Enter` | Terminal |
-| `Alt + E` | Files |
-| `Alt + H` | All shortcuts |
-| `Alt + A` | About |
-| `Alt + B` | Projects |
-| `Alt + K` | Skills |
-| `Alt + X` / `Alt + Shift + X` | Experience / Education |
-| `Alt + Z` | Achievements |
-| `Alt + M` | Contact |
-| `Alt + V` | Resume |
-| `Alt + U` | Spotify |
-| `Alt + W` / `Alt + Shift + W` | Wallpapers / Back to the 3D room |
-| `Alt + N` | Notifications |
-| `Alt + P` | Quick settings |
-| `Alt + F` | Maximise or restore |
-| `Alt + Q` | Close window |
-
-## Featured projects
-
-| Project | Description | Links |
-|---|---|---|
-| **VERTA** | Turns 2D floor plans into interactive 3D building models | [Code](https://github.com/Deepak-kumar-36/Verta) |
-| **TriNetra** | Emergency response and coordination system | [Code](https://github.com/Deepak-kumar-36/Trinetra) |
-| **Kisan Sahayak** | Hindi-first AI voice assistant for farmers (in development) | |
-| **RAILMIND** | Railway intelligence platform | [Demo](https://rail--mind.vercel.app) |
-| **Zommy** | 2D co-op zombie survival game (in development) | |
-
-## Tech stack
-
-- **Language:** TypeScript
-- **3D:** Three.js
-- **Build:** Vite
-- **Tests:** Vitest
-- **Font:** JetBrains Mono
-- **Hosting:** GitHub Pages with GitHub Actions
-
-## Getting started
-
-You need Node.js (the deploy workflow uses version 22).
-
-```bash
-git clone https://github.com/Deepak-kumar-36/<repo-name>.git
-cd <repo-name>
-npm install
-npm run dev
-```
-
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm test` | Runs the tests |
-| `npm run typecheck` | Checks types |
-| `npm run build` | Type-checks and builds into `dist/` |
-| `npm run preview` | Serves the built site |
-| `npm run fetch:github` | Refreshes the heatmap snapshot |
+| `Alt + Enter` | Open Terminal |
+| `Alt + E` | Open Files |
+| `Alt + H` | Show all shortcuts |
+| `Alt + W` | Open Wallpapers |
+| `Alt + N` | Show notifications |
+| `Alt + P` | Open quick settings |
+| `Alt + F` | Maximise or restore the active window |
+| `Alt + Q` | Close the active window |
+| `Alt + Shift + W` | Return to the 3D room |
 
 ## Project structure
 
-```
-├── .github/workflows/   Deploy and daily heatmap refresh
-├── public/              Models, wallpapers, resume, photo
+```text
+├── .github/workflows/   Deployment and daily heatmap refresh
+├── public/              Models, wallpapers and static files
 ├── scripts/             GitHub data fetcher
 ├── src/
-│   ├── content/         Profile, projects, skills and more (JSON)
-│   ├── desktop/         Window manager, apps, terminal, lock screen
+│   ├── content/         Editable portfolio data
+│   ├── desktop/         Window manager, apps and terminal
 │   ├── scene/           3D room and laptop
 │   ├── seo/             Build-time SEO pages
 │   └── styles/          CSS
-└── tests/
+└── tests/               Automated tests
 ```
-
-## Make it your own
-
-1. Edit the JSON files in `src/content/`.
-2. Replace `public/profile.jpg`, `public/resume.pdf` and `public/og.png`.
-3. Set your address in `vite.config.ts`, or build with `SITE_URL=... npm run build`.
 
 ## Deployment
 
-A push to `main` tests, builds and publishes the site. In the repository, set **Settings → Pages → Source** to **GitHub Actions** and add your custom domain there.
+The GitHub Actions workflow tests, builds and publishes the site to GitHub Pages on pushes to `main`.
+
+1. Open **Settings → Pages** in your repository.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. If you use a custom domain, add it in Pages settings and update the site URL used by the build.
+
+## Contributing
+
+1. Fork the repository and clone your fork.
+2. Create a branch with `git checkout -b feature/my-feature`.
+3. Make your changes and run `npm test` and `npm run build`.
+4. Commit your changes with `git commit -m "Add my feature"`.
+5. Push the branch with `git push origin feature/my-feature`.
+6. Open a pull request describing your changes.
 
 ## Credits
 
-Headphones, pen cups and desk lamp models are by Innerscene Corp (CC0).
+### 3D models
 
-## Contact
+| Desk prop | Original model | Source | Licence |
+|---|---|---|---|
+| Headphones | [Monitor Cans — Studio Headphones](https://www.innerscene.com/tools/library/3d-parts/monitor-cans-studio-headphones-215d0bbe) | Innerscene Corp | CC0 1.0 |
+| Pen cups | [Hexagonal Desk Tidy Pen Cup Set](https://www.innerscene.com/tools/library/3d-parts/printable-hexagonal-desk-tidy-pen-cup-set-of-3-477ba1fe) | Innerscene Corp | CC0 1.0 |
+| Desk lamp | [Balance — Articulated Task Lamp](https://www.innerscene.com/tools/library/3d-parts/balance-articulated-task-lamp-07158a25) | Innerscene Corp | CC0 1.0 |
+| Mechanical keyboard | [Key Grid — Mechanical Keyboard](https://www.innerscene.com/tools/library/3d-parts/key-grid-mechanical-keyboard-8503e99e) | Innerscene Corp | CC0 1.0 |
+| Stack of books | [Stack of Books](https://mint.gg/free-3d-models/stack-of-books) | Mint | CC0 1.0 |
 
-[Email](mailto:deepakkumarsaha37@gmail.com) · [LinkedIn](https://linkedin.com/in/deepak---kumar) · [GitHub](https://github.com/Deepak-kumar-36) · [Instagram](https://www.instagram.com/deepak__36___)
+The [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/) applies to the models listed above. The source links credit their creators and make the original assets easy to find.
+
+### Wallpapers
+
+| Wallpaper | Source |
+|---|---|
+| Nord Window | [Omarchy theme backgrounds](https://github.com/omacom/omarchy-themes-backgrounds) |
+| Ristretto City | [Omarchy theme backgrounds](https://github.com/omacom/omarchy-themes-backgrounds) |
+| Glitch | [Wallhaven e7jlrk](https://wallhaven.cc/w/e7jlrk) |
+
+Wallpapers belong to their original creators.
+
+### Icons, fonts and libraries
+
+- [Simple Icons](https://simpleicons.org/) — Spotify symbol (CC0)
+- [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — Monospaced typeface
+- [Three.js](https://threejs.org/) — 3D rendering
+- [TypeScript](https://www.typescriptlang.org/) — Application development
+- [Vite](https://vite.dev/) — Development server and production builds
+
+Brand names and logos belong to their respective owners.
