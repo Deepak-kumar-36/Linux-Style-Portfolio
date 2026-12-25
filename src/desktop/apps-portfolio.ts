@@ -1,6 +1,6 @@
 import type { AppCtx } from './apps';
 import { avatarInto, loadPortfolio, mailtoUrl, photoUrl, safeHref, type Link, type Portfolio } from './portfolio';
-import { iconDef, iconEl, svg } from './icons';
+import { iconDef, svg } from './icons';
 import { brandEl, isBrand, techIcons } from './brand';
 import { heatmapEl } from './heatmap';
 
@@ -134,20 +134,22 @@ export function mountEducation(el: HTMLElement, ctx: AppCtx) {
   });
 }
 
+/** Laid out like About Me: a header for each achievement, a lead line, then its focus areas as cards. */
 export function mountAchievements(el: HTMLElement, ctx: AppCtx) {
   frame(el, ctx, 'achievements', (b, d) => {
-    const wrap = h('div', 'honours');
     d.achievements.forEach((a) => {
       const year = /\s*\b(20\d\d)$/.exec(a.title), title = year ? a.title.slice(0, year.index) : a.title;
       const role = d.experience.find((e) => e.title === title);   // the matching role says what the selection involves
-      const card = h('article', 'honour'), top = h('div', 'hotop'), name = h('div', '');
-      name.append(h('h3', '', title), h('p', '', [role?.org, year?.[1]].filter(Boolean).join(' · ')));
-      top.append(iconEl('achievements', 52), name); card.append(top);
-      if (role) { const ul = h('ul', ''); role.points.forEach((p) => ul.append(h('li', '', p))); card.append(ul); }
-      else card.append(h('p', 'hodetail', a.detail));
-      wrap.append(card);
+      const hero = h('header', 'abhero'), badge = h('div', 'abavatar'), who = h('div', 'abwho');
+      badge.append(svg(GLYPH.trophy, 'currentColor', 1.4)); badge.setAttribute('aria-hidden', 'true');
+      who.append(h('h1', 'abname', title), h('p', 'abrole', [role?.org, year?.[1]].filter(Boolean).join(' · ')));
+      hero.append(badge, who);
+      const [lead, ...rest] = role?.points.length ? role.points : [a.detail];
+      b.append(hero, h('p', 'ablead', lead));
+      if (rest.length) { const grid = h('div', 'abwork'); rest.forEach((t) => grid.append(h('p', 'abpoint', t))); b.append(h('h3', 'abh', 'Focus areas'), grid); }
     });
-    b.append(pageHead('Achievements', 'Recognition'), wrap);
+    const cta = h('div', 'abcta'), more = h('button', 'abbtn', 'View experience') as HTMLButtonElement;
+    more.type = 'button'; more.onclick = () => ctx.navigate('experience'); cta.append(more); b.append(cta);
   });
 }
 

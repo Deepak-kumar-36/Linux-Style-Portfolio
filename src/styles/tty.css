@@ -123,7 +123,7 @@
 
 /* Spotify client */
 .sp{display:flex;height:100%;background:#121212;color:#fff}
-.sp-side{display:flex;flex-direction:column;gap:4px;width:180px;flex:none;padding:12px 8px;background:#000}
+.sp-side{display:flex;flex-direction:column;gap:4px;width:210px;flex:none;padding:12px 8px;background:#000}
 .sp-head{padding:0 8px 8px;font-size:13px}
 .desk .sp-item{text-align:left;background:none;border:0;color:#b3b3b3;padding:8px;border-radius:4px;cursor:pointer}
 .desk .sp-item.on,.desk .sp-item:hover{background:#282828;color:#fff}
@@ -131,7 +131,14 @@
 .sp-frame{background:#181818;color-scheme:normal;flex:1;min-height:0;width:100%;border:0;border-radius:12px}
 .sp-note{margin:0;font-size:11.5px;color:#b3b3b3}
 .sp-open{align-self:flex-start;background:#1ed760;color:#000;padding:6px 14px;border-radius:999px;font-weight:700;font-size:12px;text-decoration:none}
-@media (max-width:700px){.sp-side{display:none}}
+.sp-side{overflow:auto}.sp-list{display:flex;flex-direction:column;gap:2px}
+.sp-row{display:flex;align-items:center}.desk .sp-row .sp-item{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desk .sp-del{background:none;border:0;color:#b3b3b3;font-size:16px;cursor:pointer}.desk .sp-del:hover{color:#fff}
+.sp-add{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid #282828}
+.desk .sp-add input{min-width:0;background:#242424;border:1px solid #333;border-radius:6px;color:#fff;padding:7px 8px;font:12px var(--sans)}
+.desk .sp-addbtn{background:#fff;color:#000;border:0;border-radius:999px;padding:6px;font-weight:700;font-size:12px;cursor:pointer}
+.sp-msg{margin:0;padding:0 2px;font-size:11px;color:#b3b3b3}.sp-msg:empty{display:none}
+@media (max-width:700px){.desk .sp{flex-direction:column}.sp-side{width:auto;max-height:45%}}
 
 /* ---- plain icons: no tiles on the desktop or the side bar, small like a system desktop ---- */
 .desk.desk .dicon .ico,.desk.desk .ditem .ico{background:none;border:0;box-shadow:none;border-radius:0}
@@ -230,10 +237,6 @@
 .desk.desk .abproj:hover{border-color:rgba(var(--ov),.32)}
 .abproj small{color:var(--dim)}
 
-/* ---- achievements: one centred feature card ---- */
-.pfbody:has(.honours){max-width:720px;margin:0 auto;width:100%;box-sizing:border-box}
-.honours{display:flex;flex-direction:column;gap:14px;font-family:var(--sans)}
-.honour{padding:24px;border-radius:14px;border:1px solid rgba(var(--ov),.12);border-top:3px solid var(--accent);background:rgba(var(--ov),.04)}
-.hotop{display:flex;align-items:center;gap:16px}.hotop h3{margin:0 0 4px;font-size:18px}.hotop p{margin:0;color:var(--dim);font-size:13px}
-.honour ul,.hodetail{margin:18px 0 0;padding:16px 0 0 18px;border-top:1px solid rgba(var(--ov),.1);font-size:13.5px;line-height:1.7}
-.honour li{margin-bottom:4px}
+/* ---- achievements: same language as About Me ---- */
+.abavatar>svg{width:42px;height:42px;color:var(--accent)}
+.abpoint{margin:0;padding:14px;border-radius:12px;border:1px solid rgba(var(--ov),.12);background:rgba(var(--ov),.035);font:13px/1.55 var(--sans)}
