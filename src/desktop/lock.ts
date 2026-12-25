@@ -58,6 +58,11 @@ export class LockScreen {
     window.setTimeout(() => { if (this.live) this.root.focus({ preventScroll: true }); }, 50);
     this.onChange?.();
   }
+  /** The wallpaper can finish loading after the screen has locked: paint it again. */
+  refresh() {
+    if (!this.on) return;
+    this.root.style.setProperty('--lkwall', this.wallpaper() || 'none'); this.onChange?.();
+  }
   /** Drop the lock at once, without the fade (used when the laptop is switched off). */
   dismiss() {
     if (!this.on) return; this.on = false; clearInterval(this.timer); removeEventListener('keydown', this.key, true); this.root.hidden = true; this.root.classList.remove('up'); this.onChange?.();

@@ -3,6 +3,7 @@
     "id": "nord",
     "name": "Nord Window",
     "file": "nord.jpg",
+    "default": true,
     "accent": "#88c0d0",
     "theme": "dark"
   },

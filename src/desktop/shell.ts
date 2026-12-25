@@ -172,6 +172,7 @@ export class Shell {
     if (set.wallpaper === this.wallSig) return;   // the brightness slider must not reload the picture
     this.wallSig = set.wallpaper;
     let accent = '#1793d1'; try { const r = renderWallpaper(set.wallpaper); accent = r.accent; this.wall.style.backgroundImage = `url(${r.url})`; } catch { /* no canvas: keep the flat background */ }
+    this.lockScreen?.refresh();
     for (const [k, v] of [['--bw', '1px'], ['--r', '6px'], ['--accent', accent], ['--col-active', accent], ['--col-inactive', 'rgba(38,41,50,1)'], ['--dur', reduced ? '0ms' : '240ms'], ['--ease', 'cubic-bezier(0.2,0.8,0.2,1)']]) st.setProperty(k, v);
     this.wsMs = reduced ? 0 : 200;
   }
