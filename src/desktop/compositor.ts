@@ -13,6 +13,7 @@ export class Compositor {
   wins = new Map<number, WinState>();
   size = { w: 1024, h: 576 };
   hooks: Hooks = {};
+  phone = false;   // set on phones, which stay compact even when held sideways
   onOpen?: (w: WinState) => void;
   onClose?: (w: WinState) => void;
   private history: number[] = [];   // focus order, most recent last
@@ -22,7 +23,7 @@ export class Compositor {
   subscribe(fn: () => void) { this.subs.add(fn); return () => this.subs.delete(fn); }
   private emit() { this.subs.forEach((f) => f()); }
 
-  get compact() { return this.size.w < COMPACT_W; }
+  get compact() { return this.phone || this.size.w < COMPACT_W; }
   get area(): Rect { const dw = this.compact ? 0 : DOCK_W; return { x: dw, y: TOPBAR_H, w: Math.max(0, this.size.w - dw), h: Math.max(0, this.size.h - TOPBAR_H) }; }
   get focused(): number | null {
     for (let i = this.history.length - 1; i >= 0; i--) { const w = this.wins.get(this.history[i]); if (w && !w.minimized) return w.id; }

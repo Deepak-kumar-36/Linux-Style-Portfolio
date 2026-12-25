@@ -191,7 +191,7 @@ export class Shell {
   private tour() {
     if (this.toured) return; this.toured = true;
     window.setTimeout(() => this.sys.notify.push({ app: 'Welcome', title: 'Welcome: a quick tour', ttl: 16000,
-      body: 'Everything about me is in the About Me window. Click apps (top left) to search, or use the dock.' }), 500);
+      body: this.comp.phone ? 'Everything about me is in About Me. Tap apps (top left) to open more.' : 'Everything about me is in the About Me window. Click apps (top left) to search, or use the dock.' }), 500);
   }
   /** The launcher hook: the apps menu on the classic desktop, the Rofi-style launcher on the tiling one. */
   /** External profile links from the portfolio data; only https ones are offered. */

@@ -23,3 +23,10 @@ export function roomSize(vw: number, vh: number, fill = 1): DesktopSize {
   const { h } = fullSize(vw, vh, fill);
   return { w: Math.round(h * SCREEN_ASPECT), h, scale: 1 };
 }
+
+export const PHONE_SIDE = 600;   // a touch screen whose shorter side is below this is a phone
+
+/** A phone, upright or sideways. A mouse-driven window is never one, however narrow. */
+export const isPhone = (vw: number, vh: number, touch: boolean) => touch && Math.min(vw, vh) < PHONE_SIDE;
+/** Phones draw the desktop at its natural size, so text is not shrunk by UI_ZOOM. */
+export const phoneSize = (vw: number, vh: number): DesktopSize => ({ w: Math.round(vw), h: Math.round(vh), scale: 1 });

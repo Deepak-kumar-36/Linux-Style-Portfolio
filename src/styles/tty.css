@@ -240,3 +240,14 @@
 /* ---- achievements: same language as About Me ---- */
 .abavatar>svg{width:42px;height:42px;color:var(--accent)}
 .abpoint{margin:0;padding:14px;border-radius:12px;border:1px solid rgba(var(--ov),.12);background:rgba(var(--ov),.035);font:13px/1.55 var(--sans)}
+
+/* ---- phones only (body.phone is never set for a mouse) ---- */
+body.phone .desk.desk .titlebar,body.phone .desk.desk .frame.fs .titlebar{display:flex;height:42px}
+body.phone .desk.desk .wbody{top:42px}
+body.phone .desk.desk .wc{width:46px}
+body.phone .desk.desk .wmax{display:none}
+body.phone .desk.desk .toasts{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;width:auto}
+body.phone .desk.desk .me-nav{overflow-x:auto;flex:none}
+body.phone .desk.desk :is(input,textarea){font-size:16px}
+body.phone .desk.desk .tasks{flex:1;overflow-x:auto}
+body.phone .desk.desk .task{flex:none}

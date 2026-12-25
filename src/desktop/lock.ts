@@ -33,7 +33,7 @@ export class LockScreen {
     for (const n of ['wifi', 'volume', 'battery']) tray.append(ui(n, 16));
     const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
     const av = el('div', 'lkavatar'); avatarInto(av, initials, photo); av.setAttribute('aria-hidden', 'true');
-    const hint = el('p', 'lkhint'); const a = el('span', 'lklive', 'Press any key to start'), b = el('span', 'lkroom', 'Click the screen to start'); hint.append(a, b);
+    const hint = el('p', 'lkhint'); const a = el('span', 'lklive', matchMedia('(pointer: coarse)').matches ? 'Tap to start' : 'Press any key to start'), b = el('span', 'lkroom', 'Click the screen to start'); hint.append(a, b);
     this.root.append(bg, tray, this.time, this.date, av, el('h2', 'lkname', name), hint);
     this.root.addEventListener('pointerdown', () => { if (this.live) this.unlock(); });
     this.root.hidden = true;

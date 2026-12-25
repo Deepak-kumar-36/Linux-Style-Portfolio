@@ -15,12 +15,14 @@ import { Shell } from './desktop/shell';
 import { Fs, idbPersist } from './desktop/fs';
 import { System } from './desktop/system';
 import { installKeybinds } from './desktop/keybinds';
-import { DESK_FILL, fullSize, roomSize } from './desktop/sizing';
+import { DESK_FILL, fullSize, isPhone, phoneSize, roomSize } from './desktop/sizing';
 
 const room = roomSize(innerWidth, innerHeight, DESK_FILL);   // logical desktop size while it is shown on the laptop display (same height as the full-window desktop)
 
 /* ---- the desktop (one instance for the whole session) ---- */
-const comp = new Compositor(); comp.setSize(room.w, room.h);
+const phone = isPhone(innerWidth, innerHeight, matchMedia('(pointer: coarse)').matches);
+if (phone) document.body.classList.add('phone');
+const comp = new Compositor(); comp.phone = phone; comp.setSize(room.w, room.h);
 const fs = new Fs(typeof indexedDB !== 'undefined' ? idbPersist() : null); void fs.init();
 const sys = new System(comp, undefined, fs);
 const shell = new Shell(comp, sys);
@@ -39,16 +41,17 @@ shell.root.style.width = room.w + 'px'; shell.root.style.height = room.h + 'px';
 
 function startFlat(reason: string) {
   document.body.dataset.mode = 'flat'; shell.root.style.visibility = 'visible';
-  const fit = () => { const f = fullSize(innerWidth, innerHeight, DESK_FILL); shell.scale = f.scale; shell.root.style.width = f.w + 'px'; shell.root.style.height = f.h + 'px'; place(f); comp.setSize(f.w, f.h); shell.root.style.transform = f.scale === 1 ? 'none' : `scale(${f.scale})`; };
+  const fit = () => { const f = phone ? phoneSize(innerWidth, innerHeight) : fullSize(innerWidth, innerHeight, DESK_FILL); shell.scale = f.scale; shell.root.style.width = f.w + 'px'; shell.root.style.height = f.h + 'px'; place(f); comp.setSize(f.w, f.h); shell.root.style.transform = f.scale === 1 ? 'none' : `scale(${f.scale})`; };
   fit(); addEventListener('resize', fit); shell.root.classList.add('on', 'live'); shell.lockScreen.lock();
   installKeybinds(sys, { active: () => true });
   (window as unknown as Record<string, unknown>).__ws = { comp, sys, get mode() { return 'flat'; } };
+  if (phone) return;   // the note would sit on top of the content
   const n = document.createElement('div'); n.style.cssText = 'position:fixed;z-index:9;right:12px;bottom:10px;color:#7b7f8c;font:12px ui-monospace,monospace'; n.textContent = reason; document.body.append(n);
 }
 
 /* The 3D room (and three.js) is downloaded only on screens that show it. */
 const SMALL = '2D desktop: the 3D room is skipped on small screens.';
-if (innerWidth < 700) startFlat(SMALL);
+if (phone || innerWidth < 700) startFlat(SMALL);
 else import('./scene/start')
   .then(({ startRoom }) => { const err = startRoom(shell, comp, sys); if (err !== null) startFlat('2D desktop: WebGL is unavailable' + (err ? ' (' + err + ')' : '') + '.'); })
   .catch(() => startFlat('2D desktop: the 3D room could not be loaded.'));

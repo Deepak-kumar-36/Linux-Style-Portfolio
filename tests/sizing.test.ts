@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BASE_H, MAX_ZOOM, SCREEN_ASPECT, UI_ZOOM, fullSize, roomSize } from '../src/desktop/sizing';
+import { BASE_H, MAX_ZOOM, SCREEN_ASPECT, UI_ZOOM, fullSize, isPhone, roomSize } from '../src/desktop/sizing';
 
 describe('one desktop, two displays', () => {
   it('the room and the full-window desktop share the same logical height', () => {
@@ -26,5 +26,14 @@ describe('one desktop, two displays', () => {
   });
   it('an ordinary laptop screen shows the base height at the UI zoom', () => {
     expect(fullSize(1280, 720).h).toBe(Math.round(BASE_H / UI_ZOOM));
+  });
+});
+
+describe('phones', () => {
+  it('counts small touch screens either way up, and never a mouse-driven window', () => {
+    expect(isPhone(390, 844, true)).toBe(true);
+    expect(isPhone(844, 390, true)).toBe(true);
+    expect(isPhone(820, 1180, true)).toBe(false);
+    expect(isPhone(390, 844, false)).toBe(false);
   });
 });
