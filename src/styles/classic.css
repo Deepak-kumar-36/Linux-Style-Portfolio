@@ -5,21 +5,16 @@
 
 /* hidden unless classic */
 .topbar,.dock,.dicons,.appgrid,.ctxmenu,.titlebar,.rz{display:none}
-.modebtn{display:inline-block}
-.desk.classic .modebtn{display:none}
 
 .desk.classic{font-family:var(--sans);font-size:13.5px}
 .desk.classic .term,.desk.classic .term input{font-family:var(--mono)}
 .desk.classic .panel,.desk.classic .launcher{display:none}
-.desk.classic .cfgerr{top:var(--tb)}
 
 /* the window layer covers the screen: let clicks fall through to the icons and wallpaper, but not through windows */
 .desk.classic .wins{pointer-events:none}
 .desk.classic .win{pointer-events:auto}
 .desk.classic .win.hidden{pointer-events:none}
 .wall,.dicons{z-index:0}
-
-/* ---- wallpaper greeting ---- */
 
 /* ---- desktop icons ---- */
 .desk.classic .dicons{display:grid;position:absolute;z-index:0;left:6px;top:calc(var(--tb) + 6px);right:6px;bottom:6px;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,96px);grid-auto-columns:92px;align-content:start;justify-content:start;gap:2px;pointer-events:none}
@@ -70,8 +65,7 @@
 .desk.classic .pright{margin-left:auto;flex:none;gap:2px}
 .desk.classic .pright .pbtn{height:26px;padding:0 10px;border:0;border-radius:13px;background:none;color:var(--fg)}
 .desk.classic .pright .pbtn:hover{background:rgba(var(--ov),.12)}
-.desk.classic .pmusic{max-width:170px}.desk.classic .pmusic.on{background:rgba(var(--ov),.08)}
-.desk.classic .ltag{display:none}
+
 .desk.classic .clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:row;align-items:baseline;gap:9px;line-height:1;color:var(--fg);white-space:nowrap;pointer-events:none}
 .desk.classic .clock small{order:-1;font-size:12.5px;color:var(--fg)}.desk.classic .clock b{font-weight:600;font-size:12.5px}
 .desk:not(.classic) .clock small{display:none}
@@ -131,7 +125,7 @@
 .desk.compact .task span:last-child{display:none}.desk.compact .task{padding:0 6px}
 .desk.compact .tasks{max-width:none}
 .desk.compact .clock{position:static;transform:none;margin-left:auto}.desk.compact .clock small{display:none}.desk.compact .pright{margin-left:0}
-.desk.compact .pmusic,.desk.compact .modebtn{display:none}
+
 .desk.compact{--dockh:0px}
 .desk.compact .appgrid-in{grid-template-columns:repeat(3,1fr)}
 .desk.compact .qs{width:calc(100% - 16px)}

@@ -6,18 +6,9 @@ const css = (f: string) => readFileSync(new URL(`../src/styles/${f}`, import.met
 const has = (src: string, cls: string) => new RegExp(`\\.${cls}(?![\\w-])`).test(src);
 
 describe('css class names', () => {
-  it('keeps the app grid and the Achievements grid apart', () => {
+  it('keeps the app grid class names to classic.css', () => {
     for (const cls of ['appgrid', 'appgrid-in', 'atop', 'abody', 'atile', 'afoot']) {
       for (const other of ['apps.css', 'desktop.css', 'flat.css', 'base.css']) expect(has(css(other), cls), `.${cls} in ${other}`).toBe(false);
     }
-    expect(has(css('classic.css'), 'agrid')).toBe(false);
-    expect(has(css('apps.css'), 'agrid')).toBe(true);
-  });
-});
-
-describe('new app class names', () => {
-  it('keeps the music player root `.spx` apart from the `.sp` flex spacer used by toolbars', () => {
-    expect(has(css('flat.css'), 'spx')).toBe(true);
-    expect(/\.sp\{[^}]*position:absolute/.test(css('flat.css'))).toBe(false);
   });
 });

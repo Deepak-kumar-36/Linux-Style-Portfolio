@@ -8,5 +8,3 @@
 .desk[data-theme="light"] .dicon{text-shadow:0 1px 3px rgba(0,0,0,.65)}
 .desk[data-theme="light"] .pdfobj{background:#fff}
 .desk[data-theme="light"] kbd{box-shadow:none}
-/* the constellation headings use bright star colours chosen for a dark sky; darken them on a light surface so they stay readable */
-.desk[data-theme="light"] .const .chead b{color:color-mix(in srgb,var(--sc) 62%,#000)}

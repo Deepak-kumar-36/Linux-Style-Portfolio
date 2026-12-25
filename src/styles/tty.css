@@ -36,9 +36,6 @@
 .desk.desk .pright .pbtn{height:100%;padding:0 11px;border:0;border-left:1px solid var(--line);border-radius:0;color:var(--dim)}
 .desk.desk .pright .pbtn:hover{background:rgba(var(--ov),.07);color:var(--fg)}
 .desk.desk .clock,.desk.desk .clock b{color:var(--fg)}.desk.desk .clock small{color:var(--dim)}
-.desk.desk .wsb{height:100%;min-width:30px;border:0;border-radius:0;color:var(--dim);font-weight:600}
-.desk.desk .wsb.active{background:var(--accent);color:#06080a}.desk.desk .wsb.active::after{background:#06080a}
-.desk.desk .ptitle{color:var(--dim)}
 
 /* ---- dock: a slim rail on the left ---- */
 .desk.desk:not(.compact) .dock{flex-direction:column;top:var(--tb);bottom:0;left:0;right:auto;margin:0;width:60px;height:auto;max-width:none;padding:8px 0;gap:4px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;background:rgba(9,12,11,.9)}
@@ -200,8 +197,6 @@
 .desk.desk .skcard .skchip .tech{width:22px;height:22px;border-radius:5px}.desk.desk .skcard .skchip .tech img{width:16px;height:16px}
 .sknote{margin:11px 0 0;font-size:11.5px;line-height:1.45;color:var(--dim)}
 .sklabel{margin:0 0 10px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-
-/* ---- achievements: a plain dated list ---- */
 
 /* ---- experience: a quiet timeline in slate blue ---- */
 .roles{--role:#7fb2e5;font-family:var(--sans);max-width:660px}

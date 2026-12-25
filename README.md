@@ -1,4 +1,4 @@
-# Workstation v1.27
+# Workstation
 
 A portfolio built as a desktop inside a 3D laptop room. Vite + TypeScript, runs offline (except Spotify).
 
