@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workstation</title>
+<style>
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:14px;background:#14181f;color:#eceff4;font:14px ui-monospace,monospace}
+#boot i{width:34px;height:34px;border-radius:50%;border:3px solid #3b4252;border-top-color:#88c0d0;animation:boot .8s linear infinite}
+#boot a{color:#88c0d0;visibility:hidden;animation:late 0s 10s forwards}
+@keyframes boot{to{transform:rotate(360deg)}}
+@keyframes late{to{visibility:visible}}
+</style>
+<noscript><style>#boot{display:none}</style></noscript>
 </head>
 <body data-mode="boot">
+<div id="boot" role="status"><i></i><span>Starting workstation…</span><a href="./about.html">Taking too long? Open the text version</a></div>
 <canvas id="gl"></canvas>
 <div id="hud"><span id="hint">Click the display to enter · or press Alt+Enter to open a terminal on the screen</span><button id="enterBtn">Enter desktop</button><button id="skip">Skip startup</button></div>
 <div id="tip"></div>

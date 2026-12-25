@@ -37,6 +37,7 @@ void loadCustomWallpapers(new URL('wallpapers/', document.baseURI).href).then((d
 comp.hooks.launcher = () => shell.toggleLauncher();
 if (comp.wins.size === 0) comp.run('exec', 'me');   // greet visitors with the About window
 document.body.prepend(shell.root);
+const booted = () => document.getElementById('boot')?.remove();   // the loading screen in index.html
 shell.root.style.width = room.w + 'px'; shell.root.style.height = room.h + 'px';
 
 function startFlat(reason: string) {
@@ -45,6 +46,7 @@ function startFlat(reason: string) {
   fit(); addEventListener('resize', fit); shell.root.classList.add('on', 'live'); shell.lockScreen.lock();
   installKeybinds(sys, { active: () => true });
   (window as unknown as Record<string, unknown>).__ws = { comp, sys, get mode() { return 'flat'; } };
+  booted();
   if (phone) return;   // the note would sit on top of the content
   const n = document.createElement('div'); n.style.cssText = 'position:fixed;z-index:9;right:12px;bottom:10px;color:#7b7f8c;font:12px ui-monospace,monospace'; n.textContent = reason; document.body.append(n);
 }
@@ -53,5 +55,5 @@ function startFlat(reason: string) {
 const SMALL = '2D desktop: the 3D room is skipped on small screens.';
 if (phone || innerWidth < 700) startFlat(SMALL);
 else import('./scene/start')
-  .then(({ startRoom }) => { const err = startRoom(shell, comp, sys); if (err !== null) startFlat('2D desktop: WebGL is unavailable' + (err ? ' (' + err + ')' : '') + '.'); })
+  .then(({ startRoom }) => { const err = startRoom(shell, comp, sys); if (err === null) booted(); else startFlat('2D desktop: WebGL is unavailable' + (err ? ' (' + err + ')' : '') + '.'); })
   .catch(() => startFlat('2D desktop: the 3D room could not be loaded.'));
