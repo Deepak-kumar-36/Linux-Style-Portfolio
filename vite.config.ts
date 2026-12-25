@@ -2,8 +2,8 @@ import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { aboutHtml, indexHtml, robots, siteUrl, sitemap } from './src/seo/build';
 
-// The public address: SITE_URL wins; Vercel and Netlify provide theirs on their own.
-const site = siteUrl(process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.URL || '');
+// The site's public address. SITE_URL overrides it, e.g. for a test deploy.
+const site = siteUrl(process.env.SITE_URL || 'https://thedeepakkumar.xyz/');
 
 const seo = (): Plugin => ({
   name: 'seo',
@@ -14,8 +14,7 @@ const seo = (): Plugin => ({
   generateBundle() {
     const emit = (fileName: string, source: string) => this.emitFile({ type: 'asset', fileName, source });
     emit('about.html', aboutHtml(site)); emit('robots.txt', robots(site));
-    if (site) emit('sitemap.xml', sitemap(site, new Date().toISOString().slice(0, 10)));
-    else this.warn('No SITE_URL: sitemap, canonical link and preview image tags were left out.');
+    emit('sitemap.xml', sitemap(site, new Date().toISOString().slice(0, 10)));
   },
 });
 
